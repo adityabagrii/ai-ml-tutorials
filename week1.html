@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 1 - Foundations of AI & Machine Learning | AI/ML Tutorials</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      startup: { typeset: false }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <style>
+    :root {
+      --bg-base: #0a0a10;
+      --bg-panel: #0d0d16;
+      --bg-card: #111120;
+      --bg-card-hover: #161628;
+      --border: #1e2d45;
+      --border-light: #1a2540;
+      --accent: #3b82f6;
+      --accent-dim: #1d4ed8;
+      --accent-glow: #1e3a8a;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #475569;
+      --text-faint: #334155;
+      --purple: #a78bfa;
+      --purple-dim: #6d28d9;
+      --purple-bg: #1a0d30;
+      --green: #34d399;
+      --green-dim: #047857;
+      --green-bg: #0a1f14;
+      --amber: #fbbf24;
+      --amber-dim: #b45309;
+      --amber-bg: #1c1202;
+      --red: #f87171;
+      --red-dim: #991b1b;
+      --red-bg: #1c0a0a;
+      --sky: #7dd3fc;
+      --sky-dim: #0369a1;
+      --sky-bg: #071828;
+      --code-bg: #0d1117;
+      --formula-bg: #0e0820;
+      --formula-border: #4c1d95;
+      --formula-text: #c4b5fd;
+      --page-max: 75rem;
+      --topbar-h: clamp(3.25rem, 2.9rem + 0.8vw, 4rem);
+      --content-pad-x: clamp(1rem, 3vw, 2rem);
+      --section-pad-y: clamp(2.25rem, 5vw, 3rem);
+      --card-pad: clamp(0.9rem, 2vw, 1.25rem);
+      --sidebar-w: clamp(12.5rem, 18vw, 14.5rem);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding-bottom: clamp(5.5rem, 9vh, 7.25rem);
+      background: var(--bg-base);
+      color: var(--text-secondary);
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(0.94rem, 0.9rem + 0.15vw, 1rem);
+      line-height: 1.8;
+    }
+    a { color: inherit; text-decoration: none; }
+    p { margin: 0 0 1.1rem; }
+    h1, h2, h3 { margin: 0; color: var(--text-primary); line-height: 1.25; letter-spacing: 0; }
+    h1 { font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.45rem); font-weight: 700; }
+    h2 { font-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.15rem); font-weight: 600; margin: 1.7rem 0 0.7rem; }
+    h3 { font-size: clamp(0.88rem, 0.83rem + 0.18vw, 1rem); font-weight: 600; color: var(--accent); margin: 1.35rem 0 0.55rem; }
+    ul, ol { margin: 0 0 1.2rem 1.25rem; padding: 0; }
+    li { margin: 0.45rem 0; }
+    code {
+      background: var(--code-bg);
+      color: var(--sky);
+      padding: 0.12rem 0.38rem;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.8rem, 0.76rem + 0.12vw, 0.9rem);
+    }
+    button, input, label, select { font: inherit; }
+    button, .clickable { cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible, .option:focus-visible, .paradigm-card:focus-visible {
+      outline: 2px solid var(--sky);
+      outline-offset: 2px;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      min-height: var(--topbar-h);
+      z-index: 20;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: var(--page-max);
+      min-height: var(--topbar-h);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(8rem, 1fr) auto minmax(12rem, 1fr);
+      align-items: center;
+      gap: clamp(0.6rem, 2vw, 1.125rem);
+      padding: 0 var(--content-pad-x);
+    }
+    .brand { display: flex; align-items: center; gap: clamp(0.45rem, 1vw, 0.6rem); min-width: 0; }
+    .mark {
+      width: clamp(1.65rem, 2.5vw, 1.95rem);
+      height: clamp(1.65rem, 2.5vw, 1.95rem);
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-glow);
+      color: var(--sky);
+      font-size: clamp(0.65rem, 0.6rem + 0.15vw, 0.72rem);
+      font-weight: 800;
+    }
+    .brand-title { color: var(--text-primary); font-size: clamp(0.86rem, 0.78rem + 0.25vw, 0.98rem); font-weight: 700; white-space: nowrap; }
+    .brand-title span { color: var(--accent); }
+    .progress { display: flex; align-items: center; gap: clamp(0.3rem, 0.8vw, 0.45rem); justify-content: center; }
+    .dot {
+      width: clamp(0.22rem, 0.4vw, 0.28rem);
+      height: clamp(0.9rem, 1.8vw, 1.05rem);
+      border-radius: 999px;
+      background: var(--border);
+      display: inline-block;
+    }
+    .dot.current { background: var(--accent); }
+    .progress-label { color: var(--accent); font-size: clamp(0.64rem, 0.6rem + 0.12vw, 0.7rem); font-weight: 700; margin-left: 0.2rem; }
+    .author-pill {
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(0.35rem, 0.8vw, 0.5rem);
+      min-height: clamp(2rem, 3vw, 2.35rem);
+      background: linear-gradient(180deg, rgba(17,17,32,0.95), rgba(13,17,23,0.95));
+      border: 1px solid rgba(125,211,252,0.22);
+      border-radius: 999px;
+      padding: clamp(0.25rem, 0.6vw, 0.45rem) clamp(0.55rem, 1.2vw, 0.75rem) clamp(0.25rem, 0.6vw, 0.45rem) clamp(0.3rem, 0.8vw, 0.45rem);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .author-avatar {
+      width: clamp(1.25rem, 2.2vw, 1.55rem);
+      height: clamp(1.25rem, 2.2vw, 1.55rem);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(30,58,138,0.75);
+      color: var(--sky);
+      font-size: clamp(0.56rem, 0.5rem + 0.12vw, 0.64rem);
+      font-weight: 800;
+      border: 1px solid rgba(125,211,252,0.18);
+    }
+    .author-pill .by { color: var(--text-muted); font-size: clamp(0.67rem, 0.62rem + 0.12vw, 0.74rem); }
+    .author-pill .name { color: var(--sky); font-size: clamp(0.75rem, 0.68rem + 0.18vw, 0.86rem); font-weight: 800; }
+    .author-divider {
+      width: 1px;
+      height: 0.9rem;
+      background: var(--border);
+    }
+    .author-pill .sub { color: var(--text-secondary); font-size: clamp(0.62rem, 0.56rem + 0.15vw, 0.72rem); font-weight: 600; }
+
+    .page { max-width: var(--page-max); margin: var(--topbar-h) auto 0; border-left: 1px solid var(--border-light); border-right: 1px solid var(--border-light); }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      padding: clamp(2rem, 5vw, 2.5rem) var(--content-pad-x) clamp(1.6rem, 4vw, 2rem);
+    }
+    .hero::after {
+      content: "01";
+      position: absolute;
+      right: clamp(-1rem, -1vw, -0.25rem);
+      top: clamp(-2rem, -2vw, -0.6rem);
+      font-size: clamp(5.8rem, 14vw, 8.75rem);
+      line-height: 1;
+      font-weight: 900;
+      color: #0d1a2e;
+      z-index: 0;
+    }
+    .hero > * { position: relative; z-index: 1; }
+    .week-tag {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--accent-dim);
+      border-radius: 20px;
+      color: var(--accent);
+      font-size: clamp(0.62rem, 0.58rem + 0.12vw, 0.7rem);
+      font-weight: 600;
+      padding: 0.25rem 0.7rem;
+    }
+    .hero h1 { font-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.25rem); font-weight: 800; margin-top: 0.65rem; max-width: 48rem; }
+    .hero p { max-width: 52rem; margin-top: 0.65rem; }
+    .topic-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
+    .topic-pills span {
+      background: var(--accent-glow);
+      color: var(--sky);
+      font-size: clamp(0.58rem, 0.54rem + 0.1vw, 0.66rem);
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 10px;
+    }
+    .read-time { color: var(--text-faint); font-size: clamp(0.62rem, 0.58rem + 0.12vw, 0.7rem); margin-top: 0.75rem; }
+
+    .body { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); align-items: flex-start; }
+    .sidebar {
+      position: sticky;
+      top: var(--topbar-h);
+      width: 100%;
+      height: calc(100svh - var(--topbar-h));
+      overflow-y: auto;
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      padding: clamp(0.85rem, 1.6vw, 1.125rem) clamp(0.5rem, 1vw, 0.65rem);
+    }
+    .nav-label {
+      color: var(--text-faint);
+      font-size: clamp(0.62rem, 0.58rem + 0.12vw, 0.7rem);
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin: 11px 10px 8px;
+    }
+    .nav-sep { border-top: 1px solid var(--border); margin: 13px 10px; }
+    .nav-link {
+      display: block;
+      color: var(--text-secondary);
+      font-size: clamp(0.7rem, 0.64rem + 0.14vw, 0.78rem);
+      border-radius: 7px;
+      padding: 0.45rem 0.65rem;
+      line-height: 1.35;
+    }
+    .nav-link:hover { background: var(--bg-card); color: var(--text-primary); }
+    .nav-link.active { color: var(--accent); background: rgba(59,130,246,0.07); }
+    .content { flex: 1; min-width: 0; }
+    .section {
+      padding: var(--section-pad-y) var(--content-pad-x);
+      border-bottom: 1px solid var(--border-light);
+      scroll-margin-top: calc(var(--topbar-h) + 0.75rem);
+    }
+    .section-header { display: flex; gap: clamp(0.6rem, 1.5vw, 0.8rem); align-items: flex-start; margin-bottom: clamp(1.1rem, 3vw, 1.5rem); }
+    .badge {
+      width: clamp(1.35rem, 2.8vw, 1.55rem);
+      height: clamp(1.35rem, 2.8vw, 1.55rem);
+      border-radius: 5px;
+      display: grid;
+      place-items: center;
+      font-size: clamp(0.62rem, 0.58rem + 0.12vw, 0.7rem);
+      font-weight: 700;
+      flex: 0 0 clamp(1.35rem, 2.8vw, 1.55rem);
+      margin-top: 2px;
+    }
+    .badge.blue { background: var(--accent-glow); color: var(--sky); }
+    .badge.purple { background: var(--purple-bg); color: var(--purple); }
+    .badge.green { background: var(--green-bg); color: var(--green); }
+    .badge.amber { background: var(--amber-bg); color: var(--amber); }
+    .badge.sky { background: var(--sky-bg); color: var(--sky); }
+    .badge.red { background: var(--red-bg); color: var(--red); }
+    .section-subtitle { color: var(--text-muted); font-size: clamp(0.8rem, 0.76rem + 0.12vw, 0.9rem); margin-top: 0.25rem; }
+
+    .formula {
+      background: var(--formula-bg);
+      border: 1px solid var(--formula-border);
+      border-radius: 8px;
+      padding: clamp(0.8rem, 2vw, 0.95rem) clamp(0.9rem, 2.5vw, 1.25rem);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.82rem, 0.78rem + 0.15vw, 0.95rem);
+      color: var(--formula-text);
+      text-align: center;
+      margin: 1.2rem 0;
+      overflow-x: auto;
+    }
+    .callout {
+      background: var(--green-bg);
+      border: 1px solid var(--green-dim);
+      border-radius: 8px;
+      padding: clamp(0.8rem, 2vw, 0.95rem) clamp(0.9rem, 2.2vw, 1.125rem);
+      font-size: clamp(0.82rem, 0.78rem + 0.12vw, 0.9rem);
+      color: var(--green);
+      margin: 1.2rem 0;
+    }
+    .callout.amber { background: var(--amber-bg); border-color: var(--amber-dim); color: var(--amber); }
+    .callout.red { background: var(--red-bg); border-color: var(--red-dim); color: var(--red); }
+    .demo {
+      background: var(--bg-card);
+      border: 1px solid var(--accent-dim);
+      border-radius: 12px;
+      padding: var(--card-pad);
+      margin: 1.6rem 0;
+    }
+    .demo-label {
+      font-size: clamp(0.64rem, 0.58rem + 0.15vw, 0.72rem);
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: clamp(0.8rem, 2vw, 1rem); }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: var(--card-pad);
+    }
+    .mini-card {
+      background: rgba(13,17,23,0.5);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: clamp(0.75rem, 2vw, 1rem);
+    }
+    .table-wrap { overflow-x: auto; margin: 1rem 0 1.3rem; }
+    table { width: 100%; border-collapse: collapse; min-width: min(34rem, 100%); }
+    th, td {
+      border: 1px solid var(--border);
+      padding: clamp(0.55rem, 1.6vw, 0.75rem);
+      text-align: left;
+      font-size: clamp(0.8rem, 0.76rem + 0.12vw, 0.9rem);
+      vertical-align: top;
+    }
+    th { color: var(--text-primary); background: var(--bg-card); font-weight: 700; }
+    td { color: var(--text-secondary); }
+    .kbd-row, .control-row { display: flex; flex-wrap: wrap; gap: clamp(0.6rem, 1.8vw, 0.9rem); align-items: center; margin: 0.75rem 0; }
+    .control-row > label {
+      flex: 1 1 min(100%, 15rem);
+    }
+    .btn {
+      border: 1px solid var(--accent-dim);
+      background: transparent;
+      color: var(--accent);
+      padding: clamp(0.45rem, 1.2vw, 0.55rem) clamp(0.7rem, 2vw, 0.9rem);
+      border-radius: 6px;
+      font-size: clamp(0.75rem, 0.7rem + 0.12vw, 0.84rem);
+      font-weight: 700;
+      min-height: clamp(2.2rem, 4vw, 2.5rem);
+    }
+    .btn:hover { background: var(--accent-glow); color: var(--sky); }
+    .btn.secondary { border-color: var(--border); color: var(--text-secondary); }
+    .btn.secondary:hover { background: var(--bg-card-hover); color: var(--text-primary); }
+    .toggle-btn.active { border-color: var(--green); color: var(--green); background: rgba(52,211,153,0.07); }
+    input[type="range"] {
+      accent-color: var(--accent);
+      width: 100%;
+      min-width: min(100%, 12rem);
+      cursor: pointer;
+      touch-action: none;
+    }
+    input[type="number"] {
+      width: clamp(3.4rem, 8vw, 4rem);
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-primary);
+      padding: clamp(0.38rem, 1vw, 0.45rem);
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.8rem, 0.76rem + 0.12vw, 0.9rem);
+    }
+    .readout { font-family: 'JetBrains Mono', monospace; color: var(--sky); font-size: clamp(0.8rem, 0.76rem + 0.12vw, 0.9rem); }
+    canvas { max-width: 100%; border-radius: 8px; background: var(--code-bg); }
+    #vectorCanvas {
+      width: min(100%, clamp(17rem, 58vw, 22.5rem));
+      height: auto;
+      aspect-ratio: 1;
+    }
+    svg { max-width: 100%; height: auto; }
+
+    .hierarchy-wrap { display: grid; grid-template-columns: minmax(min(100%, 17rem), 1fr) minmax(min(100%, 16rem), 1fr); gap: clamp(0.9rem, 2vw, 1.125rem); align-items: center; }
+    .hier-ring { transition: fill 160ms ease, stroke-width 160ms ease; cursor: pointer; }
+    .hier-ring:focus { outline: none; stroke-width: 6; }
+    .hier-ring.active { stroke-width: 5; }
+    .info-panel {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: rgba(13,17,23,0.65);
+      padding: clamp(0.85rem, 2vw, 1rem);
+      min-height: clamp(7rem, 16vw, 8rem);
+    }
+    .info-panel strong { color: var(--text-primary); display: block; margin-bottom: 6px; }
+    .paradigm-card {
+      border: 1px solid var(--border);
+      background: rgba(13,17,23,0.45);
+      border-radius: 8px;
+      padding: clamp(0.8rem, 2vw, 0.95rem);
+      min-height: clamp(13rem, 24vw, 15rem);
+    }
+    .paradigm-card:hover, .paradigm-card.active { border-color: var(--accent); background: var(--bg-card-hover); }
+    .paradigm-card h3 { margin-top: 0; color: var(--text-primary); }
+    .card-note { font-size: clamp(0.76rem, 0.72rem + 0.12vw, 0.84rem); color: var(--text-muted); line-height: 1.55; }
+    .accordion {
+      display: none;
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 9px;
+      font-size: clamp(0.76rem, 0.72rem + 0.12vw, 0.84rem);
+      color: var(--text-secondary);
+    }
+    .paradigm-card.active .accordion { display: block; }
+
+    .mcq, .quiz-card {
+      margin-top: 24px;
+      background: rgba(13,17,23,0.45);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: var(--card-pad);
+    }
+    .mcq-title { color: var(--text-primary); font-weight: 700; margin-bottom: 12px; }
+    .option {
+      display: block;
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border-radius: 8px;
+      padding: clamp(0.6rem, 1.8vw, 0.75rem);
+      margin: 8px 0;
+      text-align: left;
+      font-size: clamp(0.82rem, 0.78rem + 0.12vw, 0.9rem);
+      min-height: clamp(2.5rem, 5vw, 2.8rem);
+    }
+    .option:hover { background: var(--bg-card-hover); color: var(--text-primary); }
+    .option.correct { border-color: var(--green-dim); color: var(--green); background: var(--green-bg); }
+    .option.wrong { border-color: var(--red-dim); color: var(--red); background: var(--red-bg); animation: shake 220ms linear; }
+    .mcq-feedback { min-height: 1.75rem; font-size: clamp(0.82rem, 0.78rem + 0.12vw, 0.9rem); margin-top: 0.65rem; }
+    .next-section { display: none; margin-top: 10px; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .matrix-zone { display: flex; flex-wrap: wrap; gap: clamp(0.8rem, 2.5vw, 1.125rem); align-items: center; }
+    .matrix { display: grid; grid-template-columns: repeat(2, clamp(2.6rem, 8vw, 3.4rem)); gap: clamp(0.35rem, 1.3vw, 0.45rem); padding: clamp(0.45rem, 1.4vw, 0.65rem); border-left: 2px solid var(--text-muted); border-right: 2px solid var(--text-muted); }
+    .matrix input, .matrix-cell {
+      width: clamp(2.6rem, 8vw, 3.4rem);
+      height: clamp(2.35rem, 7vw, 2.65rem);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--code-bg);
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.8rem, 0.76rem + 0.12vw, 0.9rem);
+    }
+    .matrix-cell.done { background: var(--green-bg); border-color: var(--green-dim); color: var(--green); }
+    .highlight { background: var(--amber-bg) !important; border-color: var(--amber-dim) !important; color: var(--amber) !important; }
+    .step-text { color: var(--formula-text); font-family: 'JetBrains Mono', monospace; font-size: clamp(0.8rem, 0.76rem + 0.12vw, 0.9rem); margin-top: 0.75rem; min-height: 1.75rem; }
+
+    .chart-box { height: clamp(16rem, 42vw, 20rem); background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: clamp(0.6rem, 1.6vw, 0.8rem); }
+    .chart-box.compact { max-width: min(100%, 23rem); }
+    .bar-track { position: relative; height: clamp(1.45rem, 4vw, 1.75rem); border-radius: 999px; background: var(--code-bg); border: 1px solid var(--border); margin: 0.9rem 0; overflow: hidden; }
+    .bar-prior { height: 100%; background: var(--accent-glow); width: 1%; }
+    .bar-marker { position: absolute; top: -0.25rem; width: 0.25rem; height: calc(100% + 0.5rem); background: var(--green); border-radius: 6px; left: 16%; }
+    .big-number { color: var(--green); font-weight: 800; font-size: clamp(2rem, 8vw, 3rem); line-height: 1; }
+
+    .scale-plot { width: 100%; max-width: min(100%, 34rem); height: clamp(5.5rem, 16vw, 6.5rem); border: 1px solid var(--border); background: var(--code-bg); border-radius: 8px; }
+    .heatmap-wrap { display: grid; grid-template-columns: minmax(min(100%, 20rem), 1fr) minmax(min(100%, 12rem), 0.45fr); gap: clamp(0.9rem, 2vw, 1.125rem); align-items: start; }
+    .heatmap {
+      display: grid;
+      grid-template-columns: minmax(4.6rem, 0.85fr) repeat(5, minmax(2.65rem, 1fr));
+      gap: clamp(0.2rem, 0.8vw, 0.28rem);
+      font-size: clamp(0.64rem, 0.6rem + 0.12vw, 0.72rem);
+      align-items: stretch;
+    }
+    .hm-cell, .hm-head {
+      min-height: clamp(2.4rem, 7vw, 2.75rem);
+      border-radius: 5px;
+      display: grid;
+      place-items: center;
+      padding: clamp(0.18rem, 0.8vw, 0.28rem);
+      text-align: center;
+      border: 1px solid var(--border-light);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .hm-head { background: var(--bg-card); color: var(--text-secondary); font-family: 'Inter', sans-serif; font-size: clamp(0.62rem, 0.58rem + 0.12vw, 0.72rem); overflow-wrap: anywhere; }
+    .hm-cell { color: var(--text-primary); cursor: pointer; }
+    .hm-cell.selected, .hm-head.selected { outline: 2px solid var(--sky); }
+    .hm-cell.dimmed, .hm-head.dimmed { opacity: 0.25; }
+    .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: clamp(0.65rem, 1.8vw, 0.8rem); margin: 1rem 0; }
+    .metric-card { border: 1px solid var(--border); border-radius: 8px; background: rgba(13,17,23,0.55); padding: clamp(0.75rem, 2vw, 0.9rem); }
+    .metric-card .value { font-size: clamp(1.25rem, 3vw, 1.55rem); font-weight: 700; color: var(--text-primary); line-height: 1.1; }
+    .metric-card .label { font-size: clamp(0.68rem, 0.64rem + 0.12vw, 0.78rem); color: var(--text-muted); }
+    .metric-card.good { border-color: var(--green-dim); }
+    .metric-card.mid { border-color: var(--amber-dim); }
+    .metric-card.bad { border-color: var(--red-dim); }
+    .conf-grid {
+      display: grid;
+      grid-template-columns: minmax(4.8rem, 0.7fr) repeat(2, minmax(5rem, 1fr));
+      gap: clamp(0.3rem, 1vw, 0.4rem);
+      max-width: min(100%, 34rem);
+      margin: 16px 0;
+    }
+    .conf-cell { min-height: clamp(4.2rem, 12vw, 4.8rem); border-radius: 8px; border: 1px solid var(--border); display: grid; place-items: center; text-align: center; padding: clamp(0.45rem, 1.4vw, 0.55rem); font-size: clamp(0.72rem, 0.68rem + 0.12vw, 0.82rem); }
+    .conf-head { background: var(--bg-card); color: var(--text-secondary); font-weight: 700; }
+    .conf-good { background: rgba(52,211,153,0.12); color: var(--green); border-color: var(--green-dim); }
+    .conf-bad { background: rgba(248,113,113,0.12); color: var(--red); border-color: var(--red-dim); }
+    .quiz-card { background: var(--bg-card); padding: clamp(1rem, 3vw, 1.5rem); margin: 0; border-radius: 12px; }
+    .quiz-card h2 { margin-top: 0; font-size: clamp(1.08rem, 0.95rem + 0.45vw, 1.25rem); }
+    .quiz-meta { color: var(--text-muted); font-size: clamp(0.76rem, 0.72rem + 0.12vw, 0.84rem); margin-bottom: 0.75rem; }
+    .preview-strip, .footer {
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border);
+      padding: clamp(0.8rem, 2vw, 1.25rem) var(--content-pad-x);
+      display: flex;
+      justify-content: space-between;
+      gap: clamp(0.75rem, 2vw, 1.125rem);
+      align-items: center;
+    }
+    .preview-strip .label { color: var(--text-muted); font-size: clamp(0.68rem, 0.64rem + 0.12vw, 0.76rem); }
+    .preview-strip .title { color: var(--text-secondary); font-size: clamp(0.8rem, 0.76rem + 0.12vw, 0.9rem); }
+    .footer {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      z-index: 30;
+      width: min(100%, var(--page-max));
+      transform: translateX(-50%);
+      color: var(--text-faint);
+      font-size: clamp(0.62rem, 0.58rem + 0.12vw, 0.72rem);
+      box-shadow: 0 -10px 28px rgba(0,0,0,0.32);
+    }
+    .footer a { color: var(--accent); font-size: clamp(0.68rem, 0.64rem + 0.12vw, 0.78rem); font-weight: 600; }
+
+    @media (max-width: 1050px) {
+      .topbar-inner { grid-template-columns: minmax(8rem, 1fr) auto; }
+      .progress { justify-self: end; }
+      .author-pill .sub, .author-divider { display: none; }
+      .body { grid-template-columns: clamp(10.5rem, 22vw, 12.5rem) minmax(0, 1fr); }
+    }
+
+    @media (max-width: 820px) {
+      body { padding-bottom: clamp(6.6rem, 16vh, 8.5rem); }
+      .topbar-inner { grid-template-columns: 1fr auto; }
+      .progress { display: none; }
+      .author-pill { display: none; }
+      .page { border-left: 0; border-right: 0; }
+      .body { display: block; }
+      .sidebar {
+        position: sticky;
+        top: var(--topbar-h);
+        z-index: 15;
+        width: 100%;
+        height: auto;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        display: flex;
+        gap: 0.4rem;
+        padding: clamp(0.45rem, 1.8vw, 0.6rem);
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-label, .nav-sep { display: none; }
+      .nav-link { display: inline-flex; flex: 0 0 auto; padding: 0.45rem 0.65rem; }
+      .demo-grid, .hierarchy-wrap, .heatmap-wrap { grid-template-columns: 1fr; }
+      .footer { align-items: flex-start; }
+      .preview-strip .btn, .footer a { margin-top: 12px; display: inline-flex; }
+      .chart-box { height: clamp(15rem, 58vw, 18rem); }
+      .matrix-zone { align-items: flex-start; }
+    }
+
+    @media (max-width: 540px) {
+      :root {
+        --content-pad-x: clamp(0.85rem, 4vw, 1rem);
+        --section-pad-y: clamp(1.9rem, 8vw, 2.4rem);
+      }
+      body { padding-bottom: clamp(7.8rem, 20vh, 10rem); }
+      .topbar-inner { padding: 0 0.85rem; }
+      .brand-title { white-space: normal; line-height: 1.15; }
+      .hero::after { opacity: 0.65; }
+      .section-header { align-items: flex-start; }
+      .control-row > label { flex-basis: 100%; }
+      .preview-strip, .footer { display: block; }
+      .footer { padding: 0.65rem 0.85rem; }
+      .conf-grid {
+        grid-template-columns: minmax(4.2rem, 0.65fr) repeat(2, minmax(4.4rem, 1fr));
+      }
+      .heatmap {
+        grid-template-columns: minmax(3.9rem, 0.9fr) repeat(5, minmax(2.3rem, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Top navigation">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="AI ML Tutorials home">
+        <!-- <span class="mark">AB</span> -->
+        <span class="brand-title">AI/ML <span>Tutorials</span></span>
+      </a>
+      <div class="progress" aria-label="Week progress">
+        <span class="dot current"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="progress-label">W1 / 8</span>
+      </div>
+      <div class="author-pill" aria-label="Author: Aditya Bagri, SWE at NatWest, MIDAS Lab IIITD, CSAI 2026" title="SWE · NatWest · MIDAS Lab IIITD · CSAI '26">
+        <!-- <span class="author-avatar">AB</span> -->
+        <span class="by">by</span>
+        <span class="name">Aditya Bagri</span>
+        <span class="author-divider" aria-hidden="true"></span>
+        <span class="sub">IIITD CSAI '26</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page" id="top">
+    <header class="hero">
+      <span class="week-tag">● WEEK 1 OF 8 · FOUNDATIONS</span>
+      <h1>Foundations of AI &amp; Machine Learning</h1>
+      <p>Your starting point for the entire field — from the mathematics of vectors and probability to the tools you'll use to measure every model you build. These are not prerequisites you skip. They are the foundations everything else in ML stands on.</p>
+      <div class="topic-pills" aria-label="Topics covered">
+        <span>Introduction</span><span>Linear Algebra</span><span>Probability</span><span>Data Pre-processing</span><span>Feature Engineering</span><span>Performance Metrics</span>
+      </div>
+      <div class="read-time">~45 min read</div>
+    </header>
+
+    <div class="body">
+      <aside class="sidebar" aria-label="Section navigation">
+        <div class="nav-label">SECTIONS</div>
+        <a class="nav-link active" href="#intro">01 · Introduction</a>
+        <a class="nav-link" href="#linear-algebra">02 · Linear Algebra</a>
+        <a class="nav-link" href="#probability">03 · Probability Basics</a>
+        <a class="nav-link" href="#preprocessing">04 · Data Pre-processing</a>
+        <a class="nav-link" href="#feature-engineering">05 · Feature Engineering</a>
+        <a class="nav-link" href="#metrics">06 · Performance Metrics</a>
+        <div class="nav-sep"></div>
+        <div class="nav-label">QUICK TOOLS</div>
+        <a class="nav-link" href="#ai-hierarchy">AI Hierarchy Explorer</a>
+        <a class="nav-link" href="#paradigm-selector">ML Paradigm Selector</a>
+        <a class="nav-link" href="#vector-playground">Vector Playground</a>
+        <a class="nav-link" href="#matrix-stepper">Matrix Stepper</a>
+        <a class="nav-link" href="#bayes-calculator">Bayes Calculator</a>
+        <a class="nav-link" href="#distribution-explorer">Distribution Explorer</a>
+        <a class="nav-link" href="#scaling-comparator">Scaling Comparator</a>
+        <a class="nav-link" href="#correlation-heatmap">Correlation Heatmap</a>
+        <a class="nav-link" href="#confusion-builder">Confusion Matrix Builder</a>
+        <a class="nav-link" href="#roc-explorer">ROC Explorer</a>
+        <div class="nav-sep"></div>
+        <div class="nav-label">END OF WEEK</div>
+        <a class="nav-link" href="#week-quiz">Week Quiz (5 Qs)</a>
+        <a class="nav-link" href="#week2-preview">Week 2 Preview</a>
+      </aside>
+
+      <main class="content">
+        <section class="section" id="intro">
+          <div class="section-header">
+            <span class="badge blue">01</span>
+            <div><h1>Introduction to AI &amp; Machine Learning</h1><div class="section-subtitle">The map of the field, the learning paradigms, and the workflow every project follows.</div></div>
+          </div>
+
+          <h2>01.1 — What is Artificial Intelligence?</h2>
+          <p>Artificial Intelligence is the broad field concerned with building systems that can perform tasks that typically require human intelligence. These tasks include understanding language, recognizing faces, playing chess, planning a route through traffic, controlling a robot arm, and recommending what to watch next. The term was coined in 1956 at the Dartmouth Conference, but the field has gone through several waves of optimism, disappointment, and renewed progress before the modern deep learning era began around 2012.</p>
+          <p>The key distinction between AI and classical software is where the rules come from. In traditional software, the programmer writes explicit rules: <code>if temperature &gt; 100: alert("overheating")</code>. In AI systems, especially learning-based systems, the machine infers rules from examples. Instead of hand-writing every condition that makes a transaction fraudulent, you show the system many historical transactions and their labels, then let it discover patterns that separate fraud from normal behavior.</p>
+          <p>This makes AI powerful for problems where the rules are too complex, subtle, or numerous to write by hand. It is possible to describe a few rules for recognizing a handwritten digit, but it is almost impossible to enumerate every way a person might draw the number 7. Learning from examples allows a model to capture those variations statistically.</p>
+          <p>AI is an umbrella term. Under it live several sub-fields, including search, planning, robotics, knowledge representation, machine learning, and deep learning. In modern practice, most of the progress people associate with AI comes from machine learning systems trained on large datasets.</p>
+
+          <h2>01.2 — The AI ⊃ ML ⊃ DL Hierarchy</h2>
+          <p>Machine Learning is the subset of AI focused specifically on systems that learn from data. Rather than programming explicit rules, you give a machine learning algorithm a dataset. The algorithm discovers patterns, builds a model, and uses that model to make predictions on new data it has never seen.</p>
+          <p>Deep Learning is a subset of Machine Learning that uses multi-layered artificial neural networks to learn hierarchical representations of data. The word deep refers to the many layers in these networks. Early layers might learn simple edges in an image, middle layers might learn textures or parts, and later layers might learn full objects. Deep Learning powers modern image recognition, language models, speech synthesis, and recommendation systems.</p>
+          <p>A useful practical rule is this: if your problem fits naturally in a spreadsheet and the data is clean and tabular, classical ML methods such as Random Forests, SVMs, and Gradient Boosting are often strong baselines and sometimes outperform deep networks. If your data is unstructured, such as images, text, audio, or video, Deep Learning is usually the right tool because neural networks can learn useful representations directly from raw signals.</p>
+
+          <div class="demo" id="ai-hierarchy">
+            <div class="demo-label">Interactive Component #1 · AI Hierarchy Explorer</div>
+            <div class="hierarchy-wrap">
+              <svg viewBox="0 0 400 350" role="img" aria-label="Three concentric rings showing Artificial Intelligence, Machine Learning, and Deep Learning">
+                <circle class="hier-ring" data-ring="ai" tabindex="0" cx="200" cy="175" r="145" fill="transparent" stroke="var(--accent-glow)" stroke-width="4"></circle>
+                <circle class="hier-ring" data-ring="ml" tabindex="0" cx="200" cy="175" r="100" fill="transparent" stroke="var(--purple-dim)" stroke-width="4"></circle>
+                <circle class="hier-ring" data-ring="dl" tabindex="0" cx="200" cy="175" r="55" fill="transparent" stroke="var(--green-dim)" stroke-width="4"></circle>
+                <text x="200" y="61" fill="var(--sky)" text-anchor="middle" font-size="13" font-weight="700">Artificial Intelligence</text>
+                <text x="200" y="112" fill="var(--purple)" text-anchor="middle" font-size="13" font-weight="700">Machine Learning</text>
+                <text x="200" y="181" fill="var(--green)" text-anchor="middle" font-size="13" font-weight="700">Deep Learning</text>
+              </svg>
+              <div class="info-panel" id="hierarchy-panel"><strong>Click any ring to explore.</strong><p>Select a layer to see what belongs inside it and where it appears in real systems.</p></div>
+            </div>
+          </div>
+
+          <h2>01.3 — Types of Machine Learning</h2>
+          <p>There are three fundamental paradigms of machine learning, each suited to a different kind of problem. The difference between them is not the algorithm name; it is the structure of the learning signal available to the system.</p>
+          <p>Supervised Learning is the most common form of machine learning. The training data consists of input-output pairs: for each input \(x\), there is a corresponding label \(y\). The algorithm learns a function \(f\) such that \(f(x) \approx y\). At prediction time, given a new input it has never seen, it uses the learned function to predict the output.</p>
+          <p>Unsupervised Learning operates on data without labels. There is no known target \(y\), only inputs \(x\). The goal is to find hidden structure in the data itself: clusters of similar customers, unusual transactions, compressed representations, or themes across documents.</p>
+          <p>Reinforcement Learning is built around interaction. An agent takes actions in an environment and receives rewards or penalties. Over time, it learns a policy, which is a strategy for choosing actions that maximizes long-term reward. This is the paradigm behind systems that learn to play games, control robots, and optimize sequential decisions.</p>
+
+          <div class="demo" id="paradigm-selector">
+            <div class="demo-label">Interactive Component #2 · ML Paradigm Selector</div>
+            <div class="demo-grid" id="paradigm-cards">
+              <div class="paradigm-card" tabindex="0" data-card="supervised">
+                <h3>Supervised Learning</h3>
+                <svg viewBox="0 0 120 80" aria-label="Labeled points with a decision boundary">
+                  <line x1="12" y1="68" x2="106" y2="12" stroke="var(--amber)" stroke-width="2"></line>
+                  <circle cx="22" cy="24" r="4" fill="#ef4444"></circle><circle cx="30" cy="35" r="4" fill="#ef4444"></circle><circle cx="43" cy="28" r="4" fill="#ef4444"></circle><circle cx="54" cy="18" r="4" fill="#ef4444"></circle><circle cx="44" cy="44" r="4" fill="#ef4444"></circle>
+                  <rect x="73" y="42" width="8" height="8" fill="var(--accent)"></rect><rect x="86" y="52" width="8" height="8" fill="var(--accent)"></rect><rect x="95" y="37" width="8" height="8" fill="var(--accent)"></rect><rect x="66" y="58" width="8" height="8" fill="var(--accent)"></rect><rect x="100" y="61" width="8" height="8" fill="var(--accent)"></rect>
+                </svg>
+                <div class="card-note">Has labels ✓ · Learns f(X)→y ✓ · Classification or Regression</div>
+                <div class="accordion">Industry examples: spam filtering, loan default prediction, demand forecasting, medical diagnosis.</div>
+              </div>
+              <div class="paradigm-card" tabindex="0" data-card="unsupervised">
+                <h3>Unsupervised Learning</h3>
+                <svg viewBox="0 0 120 80" aria-label="Unlabeled clusters">
+                  <circle cx="28" cy="28" r="17" fill="transparent" stroke="var(--purple)" stroke-dasharray="4 3"></circle>
+                  <circle cx="78" cy="25" r="16" fill="transparent" stroke="var(--purple)" stroke-dasharray="4 3"></circle>
+                  <circle cx="60" cy="58" r="15" fill="transparent" stroke="var(--purple)" stroke-dasharray="4 3"></circle>
+                  <g fill="var(--text-secondary)"><circle cx="22" cy="25" r="3"></circle><circle cx="34" cy="30" r="3"></circle><circle cx="27" cy="36" r="3"></circle><circle cx="76" cy="18" r="3"></circle><circle cx="84" cy="28" r="3"></circle><circle cx="70" cy="31" r="3"></circle><circle cx="54" cy="55" r="3"></circle><circle cx="64" cy="60" r="3"></circle><circle cx="58" cy="66" r="3"></circle></g>
+                </svg>
+                <div class="card-note">No labels · Finds structure · Clustering / Compression</div>
+                <div class="accordion">Industry examples: customer segmentation, anomaly detection, topic modeling, product grouping.</div>
+              </div>
+              <div class="paradigm-card" tabindex="0" data-card="reinforcement">
+                <h3>Reinforcement Learning</h3>
+                <svg viewBox="0 0 120 80" aria-label="Agent grid with path to goal">
+                  <g stroke="var(--border)" fill="none"><rect x="20" y="8" width="64" height="64"></rect><path d="M36 8v64M52 8v64M68 8v64M20 24h64M20 40h64M20 56h64"></path></g>
+                  <circle cx="28" cy="64" r="6" fill="var(--accent)"></circle>
+                  <text x="76" y="22" fill="var(--amber)" font-size="16" text-anchor="middle">★</text>
+                  <path d="M28 64H44V48H60V32H76" stroke="var(--green)" stroke-width="3" fill="none" marker-end="url(#arrow)"></path>
+                  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="var(--green)"></path></marker></defs>
+                </svg>
+                <div class="card-note">Agent + Environment · Reward signal · Policy optimization</div>
+                <div class="accordion">Industry examples: game AI, robot control, ad bidding, warehouse routing.</div>
+              </div>
+            </div>
+          </div>
+
+          <h2>01.4 — The Machine Learning Workflow</h2>
+          <ol>
+            <li><strong>Define the problem and success metric.</strong> Start by deciding exactly what the model should predict and what a good result means. A fraud model may optimize recall because missing fraud is expensive, while a spam filter may optimize precision because blocking a real email is unacceptable.</li>
+            <li><strong>Collect and label data.</strong> Machine learning quality is bounded by data quality. You need examples that represent the real environment where the model will be used, and labels must be consistent enough for the model to learn from them.</li>
+            <li><strong>Exploratory data analysis.</strong> Before training, inspect distributions, missing values, outliers, class balance, correlations, and obvious leakage. EDA often reveals that the problem is different from what the team assumed.</li>
+            <li><strong>Pre-process and engineer features.</strong> Clean missing values, encode categorical variables, scale numeric features, and create features that expose useful structure. These transformations must be learned from training data and applied consistently to validation, test, and production data.</li>
+            <li><strong>Select and train a model.</strong> Choose a baseline model first, then move to more complex models only when needed. Training means finding model parameters that minimize a loss function on the training set.</li>
+            <li><strong>Evaluate on a held-out test set.</strong> A test set estimates how the model performs on new data. It must not influence feature choices, hyperparameters, or repeated design decisions.</li>
+            <li><strong>Iterate.</strong> Improve the dataset, features, model, threshold, and metric alignment based on validation results. Most ML progress is iterative debugging, not a one-shot training run.</li>
+            <li><strong>Deploy and monitor.</strong> A model in production faces changing data, unexpected inputs, and shifting user behavior. Monitor accuracy, latency, data drift, failure modes, and business outcomes after deployment.</li>
+          </ol>
+          <div class="mcq" data-correct="C" data-explain="Correct. Customer segmentation from purchase history is unsupervised because the groups are discovered without labels.">
+            <div class="mcq-title">Concept check: Which of the following is NOT an example of supervised learning?</div>
+            <button class="option" data-choice="A">A) Classifying emails as spam or not spam</button>
+            <button class="option" data-choice="B">B) Predicting the price of a house given its features</button>
+            <button class="option" data-choice="C">C) Grouping customers into segments based on purchase history</button>
+            <button class="option" data-choice="D">D) Detecting whether a chest X-ray shows pneumonia</button>
+            <div class="mcq-feedback" aria-live="polite"></div><a class="btn next-section" href="#linear-algebra">Next section →</a>
+          </div>
+        </section>
+
+        <section class="section" id="linear-algebra">
+          <div class="section-header"><span class="badge purple">02</span><div><h1>Linear Algebra Fundamentals</h1><div class="section-subtitle">Vectors, matrices, dot products, and the operations underneath modern ML.</div></div></div>
+          <h2>02.1 — Why Linear Algebra for ML?</h2>
+          <p>Every operation in machine learning, from computing a prediction to training a neural network, is at its core linear algebra. Your dataset is a matrix. Your model's parameters are vectors. A forward pass through a neural network is a sequence of matrix multiplications. Gradient descent updates are vector operations.</p>
+          <p>Understanding linear algebra is not academic background knowledge. It is a direct window into what ML algorithms are actually doing. Once you see that a prediction can be a dot product between a feature vector and a weight vector, concepts such as similarity, projection, and optimization become much less mysterious.</p>
+
+          <h2>02.2 — Scalars, Vectors, Matrices, and Tensors</h2>
+          <p>A scalar is a single real number. The temperature today, a stock price, a loss value, or a learning rate are all scalars. Scalars are the simplest numerical objects, but they often control important behavior such as how large a gradient step should be.</p>
+          <p>A vector is an ordered list of numbers. In geometry it represents a direction and magnitude in space. In machine learning, a vector commonly represents one data point, all features for a user, an embedding of a word, or the parameters of a model. A vector with \(n\) components lives in \(n\)-dimensional space and is written \(v \in \mathbb{R}^n\).</p>
+          <p>A matrix is a two-dimensional array of numbers with rows and columns. In ML, the training dataset is usually represented as \(X \in \mathbb{R}^{m \times n}\), where each row is one training example and each column is one feature. A matrix can also represent a linear transformation that rotates, scales, or shears vectors.</p>
+          <p>A tensor generalizes this idea. Scalars are 0-dimensional tensors, vectors are 1D tensors, and matrices are 2D tensors. A color image is a 3D tensor with height, width, and color channels. A batch of images is a 4D tensor. Deep learning frameworks such as PyTorch and TensorFlow treat almost everything as tensors.</p>
+          <div class="table-wrap"><table><thead><tr><th>Object</th><th>Shape</th><th>ML Example</th></tr></thead><tbody><tr><td>Scalar</td><td><code>()</code></td><td>learning rate</td></tr><tr><td>Vector</td><td><code>(n,)</code></td><td>one data point</td></tr><tr><td>Matrix</td><td><code>(m,n)</code></td><td>training dataset \(X\)</td></tr><tr><td>Tensor</td><td><code>(b,h,w,c)</code></td><td>image batch</td></tr></tbody></table></div>
+
+          <h2>02.3 — Vector Operations</h2>
+          <p>Two vectors of the same length can be added or subtracted component by component. Geometrically, vector addition places the tail of one vector at the head of the other and draws the resultant vector. In ML, gradient updates add a scaled gradient vector to the current parameter vector.</p>
+          <p>Multiplying a vector by a scalar stretches or shrinks it: \(kv = (kv_1, kv_2, ..., kv_n)\). If the scalar is negative, the direction reverses. In gradient descent, the learning rate \(\eta\) is the scalar that controls how far the model moves along the gradient direction.</p>
+          <p>The magnitude, or L2 norm, of a vector measures its length.</p>
+          <div class="formula">\( \lVert v \rVert = \sqrt{v_1^2 + v_2^2 + ... + v_n^2} = \sqrt{\sum_i v_i^2} \)</div>
+          <p>A unit vector has magnitude 1. You can normalize any nonzero vector by dividing it by its magnitude: \(\hat{v} = v / \lVert v \rVert\). Unit vectors are used extensively in cosine similarity because they let us compare direction without being dominated by vector length.</p>
+
+          <h2>02.4 — The Dot Product</h2>
+          <p>The dot product is one of the most important operations in machine learning. Given two vectors of the same length, it multiplies corresponding components and adds the results.</p>
+          <div class="formula">\( a \cdot b = \sum_i a_i b_i = a_1b_1 + a_2b_2 + ... + a_nb_n \)</div>
+          <p>The geometric definition reveals what the dot product means.</p>
+          <div class="formula">\( a \cdot b = \lVert a \rVert \lVert b \rVert \cos(\theta) \)</div>
+          <p>If the dot product is positive, the vectors point in roughly the same direction. If it is zero, the vectors are orthogonal, meaning they have no directional alignment. If it is negative, the vectors point in opposing directions. This is why dot products measure similarity in embedding search, recommendation systems, and attention mechanisms.</p>
+          <div class="formula">\( \text{cos\_sim}(a,b) = \frac{a \cdot b}{\lVert a \rVert \lVert b \rVert} \)</div>
+          <p>Cosine similarity normalizes the dot product so the score depends on angle rather than magnitude. In modern LLMs, attention computes dot products between query and key vectors to decide how strongly one token should attend to another.</p>
+
+          <div class="demo" id="vector-playground">
+            <div class="demo-label">Interactive Component #3 · 2D Vector &amp; Dot Product Playground</div>
+            <canvas id="vectorCanvas" width="360" height="360" tabindex="0" aria-label="Draggable 2D vectors on a 9 by 9 grid from -4 to 4. Press A or B to select a vector, then use arrow keys to move it."></canvas>
+            <div class="readout" id="vectorReadout"></div>
+            <div class="callout" id="vectorInsight"></div>
+          </div>
+
+          <h2>02.5 — Matrix Multiplication</h2>
+          <p>Matrix multiplication is not element-wise. To multiply \(A\) with shape \(m \times n\) by \(B\) with shape \(n \times p\), the inner dimensions must match. The result \(C\) has shape \(m \times p\).</p>
+          <div class="formula">\( C[i,j] = \sum_k A[i,k] \times B[k,j] \)</div>
+          <p>Each element of the result is the dot product of a row of \(A\) and a column of \(B\). If \(X\) is a data matrix with shape \(100 \times 5\) and \(W\) is a weight matrix with shape \(5 \times 3\), then \(XW\) has shape \(100 \times 3\). One matrix multiplication computes hidden activations for all 100 examples at once, which is exactly the kind of operation GPUs are built to accelerate.</p>
+          <div class="demo" id="matrix-stepper">
+            <div class="demo-label">Interactive Component #4 · Matrix Multiplication Stepper</div>
+            <div class="matrix-zone">
+              <div><div class="readout">Matrix A</div><div class="matrix" id="matrixA"></div></div>
+              <div class="readout">×</div>
+              <div><div class="readout">Matrix B</div><div class="matrix" id="matrixB"></div></div>
+              <div class="readout">=</div>
+              <div><div class="readout">Matrix C</div><div class="matrix" id="matrixC"></div></div>
+            </div>
+            <div class="control-row"><button class="btn" id="matrixStart">Multiply →</button><button class="btn secondary" id="matrixReset">Reset</button></div>
+            <div class="step-text" id="matrixStepText">Edit values, then multiply to step through the dot products.</div>
+          </div>
+
+          <h2>02.6 — Transpose and Identity</h2>
+          <p>The transpose of a matrix flips it along its diagonal. If \(A\) has shape \(m \times n\), then \(A^T\) has shape \(n \times m\), and the element \(A[i,j]\) becomes \(A^T[j,i]\). Transposes appear frequently in ML derivations, especially in gradients for linear models and neural network layers.</p>
+          <p>The identity matrix is a square matrix with 1s on the diagonal and 0s elsewhere. Multiplying any compatible matrix by the identity gives the original matrix back, making it the matrix equivalent of multiplying by 1. It is written \(I\) or \(I_n\).</p>
+          <div class="mcq" data-correct="B" data-explain="Correct. The inner dimensions 4 and 4 match, so the result uses the outer dimensions: 3×2.">
+            <div class="mcq-title">Concept check: Matrix A has shape (3×4) and matrix B has shape (4×2). What is the shape of AB?</div>
+            <button class="option" data-choice="A">A) (4×4)</button><button class="option" data-choice="B">B) (3×2)</button><button class="option" data-choice="C">C) (3×4)</button><button class="option" data-choice="D">D) Undefined — shapes are incompatible</button>
+            <div class="mcq-feedback" aria-live="polite"></div><a class="btn next-section" href="#probability">Next section →</a>
+          </div>
+        </section>
+
+        <section class="section" id="probability">
+          <div class="section-header"><span class="badge green">03</span><div><h1>Probability Basics</h1><div class="section-subtitle">The language of uncertainty, belief updates, and model confidence.</div></div></div>
+          <h2>03.1 — Why Probability in Machine Learning?</h2>
+          <p>Machine learning models deal in uncertainty. A classifier usually does not say a photo is definitely a cat; it estimates a probability. A generative model samples from a probability distribution. A Bayesian model explicitly tracks how confident it is in each hypothesis.</p>
+          <p>Even when probability is not visible in the interface, it is present underneath. Training data is assumed to come from some unknown distribution, and the model tries to learn patterns that generalize beyond the observed sample. Probability is the mathematical language used to reason about that uncertainty.</p>
+          <h2>03.2 — Core Definitions and Axioms</h2>
+          <p>A sample space \(S\) is the set of all possible outcomes of an experiment. For a coin flip, \(S=\{H,T\}\). For a six-sided die, \(S=\{1,2,3,4,5,6\}\). An event is any subset of the sample space, such as rolling an even number: \(\{2,4,6\}\).</p>
+          <p>The probability of an event \(A\), written \(P(A)\), is a number between 0 and 1. Kolmogorov's axioms say probabilities are non-negative, the whole sample space has probability 1, and mutually exclusive events add: \(P(A \cup B)=P(A)+P(B)\) when they cannot happen together.</p>
+          <p>From these axioms come the rules used constantly in ML: the complement rule \(P(A')=1-P(A)\), the general union rule \(P(A \cup B)=P(A)+P(B)-P(A \cap B)\), and the independent intersection rule \(P(A \cap B)=P(A)P(B)\) when two events are independent.</p>
+          <h2>03.3 — Conditional Probability</h2>
+          <p>Conditional probability answers the question: given that I know \(B\) occurred, what is the probability of \(A\)?</p>
+          <div class="formula">\( P(A|B) = \frac{P(A \cap B)}{P(B)} \)</div>
+          <p>Suppose \(P(\text{email is spam})=0.2\). If you know the email contains the word lottery, \(P(\text{spam}|\text{contains lottery})\) might jump to 0.85. Conditional probability lets a model update its belief when evidence arrives.</p>
+          <div class="formula">\( P(A \cap B) = P(A|B)P(B) = P(B|A)P(A) \)</div>
+          <p>Events are independent if knowing one gives no information about the other.</p>
+          <div class="formula">\( A \perp B \Longleftrightarrow P(A|B)=P(A) \Longleftrightarrow P(A \cap B)=P(A)P(B) \)</div>
+          <p>Naive Bayes classifiers assume features are conditionally independent given the class label. This assumption is often false in reality, but the resulting classifier can still work surprisingly well because it estimates useful probabilities from limited data.</p>
+          <h2>03.4 — Bayes' Theorem</h2>
+          <p>Bayes' Theorem describes how to update a belief when new evidence arrives.</p>
+          <div class="formula">\( P(H|E) = \frac{P(E|H)P(H)}{P(E)} \)</div>
+          <p>\(P(H)\) is the prior belief before seeing evidence. \(P(E|H)\) is the likelihood of observing the evidence if the hypothesis is true. \(P(E)\) is the marginal likelihood, or the total probability of observing the evidence. \(P(H|E)\) is the posterior belief after the evidence is included.</p>
+          <ol>
+            <li><strong>Setup:</strong> A disease affects 1% of the population. A test is 95% sensitive, and the false positive rate is 5%. You test positive and want the probability that you actually have the disease.</li>
+            <li><strong>Assign symbols:</strong> Let \(H\) mean you have the disease and \(E\) mean the test is positive. \(P(H)=0.01\), \(P(E|H)=0.95\), and \(P(E|H')=0.05\).</li>
+            <li><strong>Compute evidence probability:</strong> \(P(E)=P(E|H)P(H)+P(E|H')P(H')=0.95 \times 0.01 + 0.05 \times 0.99 = 0.059\).</li>
+            <li><strong>Apply Bayes:</strong> \(P(H|E)=\frac{0.95 \times 0.01}{0.059}\approx 0.161\).</li>
+            <li><strong>Interpretation:</strong> Even after a positive test, there is only about a 16% chance you have the disease. The prior matters enormously because the disease is rare.</li>
+          </ol>
+          <div class="callout">This result is why doctors do not diagnose from a single positive test. Bayesian reasoning tells us to account for the rarity of the disease. In ML, this is why label imbalance is such a common problem: models implicitly learn priors from training data.</div>
+          <div class="demo" id="bayes-calculator">
+            <div class="demo-label">Interactive Component #5 · Bayes' Theorem Calculator</div>
+            <div class="control-row"><label>Prior P(H) <span id="priorVal" class="readout"></span><br><input id="priorSlider" type="range" min="1" max="50" step="1" value="1"></label><label>Likelihood P(E|H) <span id="likeVal" class="readout"></span><br><input id="likeSlider" type="range" min="50" max="99" step="1" value="95"></label><label>False Positive P(E|H') <span id="fprVal" class="readout"></span><br><input id="fprSlider" type="range" min="1" max="40" step="1" value="5"></label></div>
+            <div class="big-number" id="posteriorVal">16.10%</div><div class="card-note">Posterior P(H|E)</div><div class="bar-track"><div class="bar-prior" id="priorBar"></div><div class="bar-marker" id="posteriorMarker"></div></div><div id="bayesSentence"></div><button class="btn secondary" id="bayesReset">Reset to medical example</button>
+          </div>
+          <h2>03.5 — Random Variables and Distributions</h2>
+          <p>A random variable is a variable whose value is determined by the outcome of a random experiment. Discrete random variables take countable values and are described by a Probability Mass Function. Continuous random variables take values in an interval and are described by a Probability Density Function, where probabilities are areas under a curve.</p>
+          <p>The Bernoulli distribution models a single binary trial: \(X=1\) with probability \(p\), and \(X=0\) with probability \(1-p\). The Binomial distribution models the number of successes in \(n\) independent Bernoulli trials.</p>
+          <div class="formula">\( P(X=k) = {n \choose k} p^k(1-p)^{n-k} \)</div>
+          <p>The Normal distribution \(N(\mu,\sigma^2)\) is the most important distribution in statistics and ML. It is symmetric around the mean \(\mu\), and its spread is controlled by the standard deviation \(\sigma\).</p>
+          <div class="formula">\( f(x)=\frac{1}{\sqrt{2\pi\sigma^2}}\exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right) \)</div>
+          <p>About 68% of values lie within one standard deviation of the mean, 95% within two, and 99.7% within three. The Central Limit Theorem explains why sums of many independent random variables tend toward a Normal distribution, which is why Gaussian noise appears so often in ML.</p>
+          <div class="formula">\( E[X] = \sum_x xP(X=x) \quad \text{or} \quad E[X]=\int x f(x)dx \)</div>
+          <div class="formula">\( Var(X)=E[(X-\mu)^2]=E[X^2]-(E[X])^2 \)</div>
+          <div class="demo" id="distribution-explorer">
+            <div class="demo-label">Interactive Component #6 · Distribution Explorer</div>
+            <div class="control-row"><button class="btn toggle-btn active" data-dist="normal">Normal</button><button class="btn toggle-btn" data-dist="binomial">Binomial</button><button class="btn toggle-btn" data-dist="bernoulli">Bernoulli</button></div>
+            <div id="distControls" class="control-row"></div><div class="chart-box"><canvas id="distChart" aria-label="Distribution chart"></canvas></div><div id="distStats" class="readout"></div>
+          </div>
+          <div class="mcq" data-correct="B" data-explain="Correct. P(H) is the prior: your belief in the hypothesis before observing evidence.">
+            <div class="mcq-title">Concept check: In Bayes' Theorem, what does P(H) represent?</div>
+            <button class="option" data-choice="A">A) The likelihood of seeing the evidence given the hypothesis</button><button class="option" data-choice="B">B) The probability of the hypothesis before observing any evidence</button><button class="option" data-choice="C">C) The probability of the evidence</button><button class="option" data-choice="D">D) The updated belief after seeing the evidence</button>
+            <div class="mcq-feedback" aria-live="polite"></div><a class="btn next-section" href="#preprocessing">Next section →</a>
+          </div>
+        </section>
+
+        <section class="section" id="preprocessing">
+          <div class="section-header"><span class="badge amber">04</span><div><h1>Data Pre-processing</h1><div class="section-subtitle">Cleaning, encoding, scaling, splitting, and avoiding leakage.</div></div></div>
+          <h2>04.1 — Why Pre-processing Matters</h2>
+          <p>"Garbage in, garbage out" is the most important phrase in applied machine learning. A brilliant model trained on messy data will underperform a simpler model trained on clean, representative data. In real projects, data pre-processing often consumes most of the timeline because it determines the ceiling of model performance.</p>
+          <p>Real-world data has missing values, inconsistent types, categorical variables, wildly different scales, duplicate records, outliers, and fields that accidentally leak the answer. Pre-processing is a pipeline of transformations applied before training. The same transformations learned on training data must be applied identically to validation, test, and production data.</p>
+          <h2>04.2 — Handling Missing Data</h2>
+          <p>Before filling missing values, ask why the data is missing. Missing Completely At Random means missingness is unrelated to observed or unobserved variables, such as a sensor randomly failing. Missing At Random means missingness depends on observed variables, such as older patients being less likely to report income. Missing Not At Random means missingness depends on the missing value itself, such as high earners choosing not to report income.</p>
+          <p>Deletion is simple but risky. Dropping rows can remove too much data and introduce bias if missingness is not random. Dropping columns may make sense when a feature has very high missingness and low business value.</p>
+          <p>Imputation replaces missing values. Mean imputation is simple but reduces variance and distorts correlations. Median imputation is better when numeric features have outliers. Mode imputation handles categorical variables. KNN imputation uses similar rows to estimate missing values, while model-based methods such as MICE train models to predict missing columns from other columns.</p>
+          <div class="callout amber">A critical mistake: fitting your imputer on the entire dataset before splitting into train and test. This is data leakage because the imputer has seen the test data. Always fit your imputer on training data only, then apply it to validation and test data.</div>
+          <h2>04.3 — Encoding Categorical Variables</h2>
+          <p>Machine learning models operate on numbers, so categorical variables must be converted to numerical representations. Label Encoding assigns integers to categories, which is appropriate for truly ordinal variables such as Low, Medium, and High. For nominal categories, it can introduce fake order.</p>
+          <p>One-Hot Encoding creates one binary column per category. It avoids ordinal assumptions and is widely used, but high-cardinality features can create hundreds or thousands of columns. Target Encoding replaces each category with the mean target value for that category, which is powerful for high-cardinality features but must be done with cross-validation to avoid target leakage.</p>
+          <div class="table-wrap"><table><thead><tr><th>Technique</th><th>Use Case</th><th>Risk</th></tr></thead><tbody><tr><td>Label Encoding</td><td>Ordinal variables or tree models</td><td>False ordering for nominal categories</td></tr><tr><td>One-Hot Encoding</td><td>Low-cardinality nominal variables</td><td>Too many columns for high cardinality</td></tr><tr><td>Target Encoding</td><td>High-cardinality features</td><td>Target leakage without proper CV</td></tr></tbody></table></div>
+          <h2>04.4 — Feature Scaling</h2>
+          <p>Many ML algorithms are sensitive to the scale of features. If one feature ranges from 0 to 100 and another ranges from 0 to 10,000,000, distance-based and gradient-based algorithms may let the larger-scale feature dominate simply because its numeric values are larger.</p>
+          <div class="formula">\( x'=\frac{x-x_{min}}{x_{max}-x_{min}} \)</div>
+          <p>Min-Max normalization scales a feature into the interval [0,1]. It is intuitive and bounded, but very sensitive to outliers. One extreme maximum can compress all ordinary values near zero.</p>
+          <div class="formula">\( x'=\frac{x-\mu}{\sigma} \)</div>
+          <p>Standardization transforms a feature to mean 0 and standard deviation 1. It is the most common scaling method because it supports many models without forcing a fixed range.</p>
+          <div class="formula">\( x'=\frac{x-\text{median}}{IQR}, \quad IQR=Q3-Q1 \)</div>
+          <p>Robust Scaling uses the median and interquartile range, making it less affected by extreme values. Scaling is usually required for linear models, SVMs, KNN, K-Means, PCA, and neural networks. Tree-based models such as decision trees and random forests generally do not need it because they split on thresholds.</p>
+          <div class="callout amber">The single most common pre-processing mistake is forgetting to scale. If gradient descent is oscillating or converging slowly, check whether numeric features have been standardized.</div>
+          <div class="demo" id="scaling-comparator">
+            <div class="demo-label">Interactive Component #7 · Scaling Method Comparator</div>
+            <div class="control-row"><label><input type="radio" name="scaleMode" value="raw" checked> Raw</label><label><input type="radio" name="scaleMode" value="minmax"> Min-Max</label><label><input type="radio" name="scaleMode" value="zscore"> Z-score</label><label><input id="outlierToggle" type="checkbox" checked> Add outlier (x=200)</label></div>
+            <svg id="scalePlot" class="scale-plot" viewBox="0 0 520 96" aria-label="Dot strip plot comparing scaling methods"></svg><div class="readout" id="scaleStats"></div><div class="formula" id="scaleFormula"></div>
+          </div>
+          <h2>04.5 — Train / Validation / Test Split</h2>
+          <p>You train a model to make predictions on data it has never seen. If you train and evaluate on the same data, the model can memorize the training set and look excellent while failing on new data. This failure mode is overfitting.</p>
+          <p>The training set is the data the model learns from. The validation set is used to tune hyperparameters such as learning rate, tree depth, or regularization strength. The test set is used once at the end to estimate real performance. Treat it like a sealed exam.</p>
+          <p>Stratified splitting keeps class proportions similar across splits, which matters when classes are imbalanced. K-Fold Cross-Validation divides the training data into folds, trains multiple models, and averages validation scores, giving a more reliable estimate when datasets are small.</p>
+          <svg viewBox="0 0 550 110" role="img" aria-label="Train validation test split pipeline">
+            <rect x="8" y="18" width="100" height="42" rx="6" fill="var(--bg-card)" stroke="var(--border)"></rect><text x="58" y="43" fill="var(--text-primary)" text-anchor="middle" font-size="12">Full Dataset</text>
+            <path d="M115 39H145" stroke="var(--text-muted)" marker-end="url(#arr2)"></path>
+            <rect x="150" y="18" width="150" height="42" rx="6" fill="rgba(59,130,246,.18)" stroke="var(--accent-dim)"></rect><text x="225" y="43" fill="var(--sky)" text-anchor="middle" font-size="12">Train (70%)</text><text x="225" y="88" fill="var(--text-muted)" text-anchor="middle" font-size="11">Fit model</text>
+            <rect x="310" y="18" width="105" height="42" rx="6" fill="rgba(167,139,250,.18)" stroke="var(--purple-dim)"></rect><text x="362" y="43" fill="var(--purple)" text-anchor="middle" font-size="12">Val (15%)</text><text x="362" y="88" fill="var(--text-muted)" text-anchor="middle" font-size="11">Tune hyperparameters</text>
+            <rect x="425" y="18" width="105" height="42" rx="6" fill="rgba(248,113,113,.16)" stroke="var(--red-dim)"></rect><text x="477" y="43" fill="var(--red)" text-anchor="middle" font-size="12">Test (15%)</text><text x="477" y="88" fill="var(--text-muted)" text-anchor="middle" font-size="11">Final evaluation once</text>
+            <defs><marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="var(--text-muted)"></path></marker></defs>
+          </svg>
+          <div class="mcq" data-correct="C" data-explain="Correct. Hyperparameters are compared using the validation set; the test set is saved for final evaluation.">
+            <div class="mcq-title">Concept check: You want to choose between two learning rates. Which split should you use?</div>
+            <button class="option" data-choice="A">A) Training set — you have the most data there</button><button class="option" data-choice="B">B) Test set — it gives the most accurate estimate</button><button class="option" data-choice="C">C) Validation set</button><button class="option" data-choice="D">D) All data with cross-validation on the full dataset</button>
+            <div class="mcq-feedback" aria-live="polite"></div><a class="btn next-section" href="#feature-engineering">Next section →</a>
+          </div>
+        </section>
+
+        <section class="section" id="feature-engineering">
+          <div class="section-header"><span class="badge sky">05</span><div><h1>Feature Engineering</h1><div class="section-subtitle">Selecting, creating, transforming, and reducing features.</div></div></div>
+          <h2>05.1 — What is Feature Engineering?</h2>
+          <p>Feature engineering is the process of using domain knowledge and creativity to create, transform, and select the input variables that you feed into a model. The same raw data can lead to weak or strong performance depending on how it is represented.</p>
+          <p>A raw timestamp is not very useful to most models. But decomposed into hour of day, day of week, month, weekend flag, holiday flag, and time since last purchase, it becomes a rich description of behavior. Deep learning has reduced manual feature engineering for unstructured data, but for tabular business data it remains one of the highest-leverage activities in ML.</p>
+          <h2>05.2 — Feature Selection</h2>
+          <p>Feature selection means deciding which features to keep and which to discard. Extra features are not free: they add noise, increase training time, complicate interpretation, and can hurt generalization. As dimensions increase, data becomes sparse and distance-based models struggle because points become similarly far from each other.</p>
+          <p>Filter methods evaluate features without training the final model. Variance thresholding removes near-constant features. Correlation filtering removes redundant features that encode the same signal. Mutual information measures how much information a feature provides about the label, including nonlinear relationships.</p>
+          <p>Wrapper methods evaluate subsets by repeatedly training models. Recursive Feature Elimination ranks features, removes weak ones, and retrains. Embedded methods perform selection during training: Lasso drives some coefficients to zero, while tree-based models can report feature importances from split quality.</p>
+          <h2>05.3 — Feature Extraction and Creation</h2>
+          <p>New features can expose patterns that a model would otherwise struggle to learn. Polynomial features such as \(x^2\) and interaction terms such as \(x_1x_2\) let linear models capture nonlinear effects. Log transforms compress right-skewed distributions such as income, house prices, and population.</p>
+          <p>Date and time decomposition turns timestamps into usable signals. Binning converts continuous values into ranges, which can help when relationships are non-monotonic. Text features can be created with Bag of Words, TF-IDF, and character n-grams; these are foundational tools for classical NLP.</p>
+          <h2>05.4 — Dimensionality Reduction (PCA)</h2>
+          <p>Principal Component Analysis finds directions in feature space along which the data varies the most, then projects the data onto a lower-dimensional subspace. Imagine a 2D cloud shaped like a thin tilted ellipse. The long axis is the first principal component, and the short perpendicular axis is the second.</p>
+          <p>PCA starts by centering the data, computing the covariance matrix \(\Sigma=(1/n)X^TX\), finding eigenvectors and eigenvalues, sorting by variance explained, and projecting onto the top \(k\) eigenvectors. The explained variance ratio tells you how much information each component preserves.</p>
+          <p>PCA is useful for visualization, noise reduction, and reducing computational cost. Its limitation is that it only finds linear structure. t-SNE and similar methods can reveal nonlinear visual clusters, but they are not stable preprocessing transformations for production models.</p>
+          <div class="demo" id="correlation-heatmap">
+            <div class="demo-label">Interactive Component #8 · Correlation Heatmap Explorer</div>
+            <div class="heatmap-wrap">
+              <div><div id="heatmap" class="heatmap"></div><div class="control-row"><label>Remove features with |r| &gt; <span id="corrVal" class="readout">0.99</span> (with price_lakh)<br><input id="corrThreshold" type="range" min="0.5" max="0.99" step="0.01" value="0.99"></label></div><div id="remainingFeatures" class="readout"></div></div>
+              <div class="mini-card"><svg id="scatterMini" viewBox="0 0 150 150" aria-label="Mini scatter plot for selected correlation"></svg><div id="corrInterpretation" class="card-note"></div></div>
+            </div>
+          </div>
+          <div class="mcq" data-correct="C" data-explain="Correct. Decomposing timestamp into meaningful components gives the model learnable signals.">
+            <div class="mcq-title">Concept check: You have a feature "timestamp" in your dataset. What is the best approach for most ML models?</div>
+            <button class="option" data-choice="A">A) Drop it — timestamps are always irrelevant</button><button class="option" data-choice="B">B) Convert it to a Unix timestamp integer and feed it directly</button><button class="option" data-choice="C">C) Decompose it into hour, day_of_week, month, is_weekend etc.</button><button class="option" data-choice="D">D) One-hot encode each unique timestamp value</button>
+            <div class="mcq-feedback" aria-live="polite"></div><a class="btn next-section" href="#metrics">Next section →</a>
+          </div>
+        </section>
+
+        <section class="section" id="metrics">
+          <div class="section-header"><span class="badge red">06</span><div><h1>Performance Metrics</h1><div class="section-subtitle">How to decide whether a model is actually good for the task.</div></div></div>
+          <h2>06.1 — Why Metrics Matter More Than You Think</h2>
+          <p>The metric you choose defines what a good model means. If the metric is wrong, the model can score well while failing the real problem. A model that predicts "no fraud" for every transaction may achieve 99.8% accuracy when fraud is rare, but it catches no fraud at all.</p>
+          <p>Before training, decide what false positives and false negatives cost. In medical diagnosis, a false negative can be dangerous because a disease is missed. In spam filtering, a false positive can be costly because an important real email is hidden. These costs determine which metrics matter.</p>
+          <h2>06.2 — The Confusion Matrix</h2>
+          <div class="table-wrap"><table><thead><tr><th></th><th>Predicted Positive</th><th>Predicted Negative</th></tr></thead><tbody><tr><th>Actual Positive</th><td>TP (True Positive)</td><td>FN (False Negative)</td></tr><tr><th>Actual Negative</th><td>FP (False Positive)</td><td>TN (True Negative)</td></tr></tbody></table></div>
+          <p>In disease detection, a true positive means a sick patient is correctly flagged. A false negative means a sick patient is missed, which can be the worst error for serious diseases. A false positive means a healthy patient is incorrectly flagged and may undergo unnecessary tests. A true negative means a healthy patient is correctly cleared.</p>
+          <h2>06.3 — Classification Metrics</h2>
+          <div class="formula">\( Accuracy=\frac{TP+TN}{TP+FP+TN+FN} \)</div><p>Accuracy measures the fraction of all predictions that were correct. It is useful only when classes are balanced and errors have similar costs.</p>
+          <div class="formula">\( Precision=\frac{TP}{TP+FP} \)</div><p>Precision asks: of all predicted positives, how many were truly positive? High precision means few false alarms.</p>
+          <div class="formula">\( Recall=\frac{TP}{TP+FN} \)</div><p>Recall asks: of all actual positives, how many did the model catch? High recall means few missed positives.</p>
+          <p>The precision-recall tradeoff comes from the decision threshold. Lowering the threshold predicts more positives, increasing recall but often reducing precision. Raising the threshold does the opposite.</p>
+          <div class="formula">\( F1=2\frac{Precision \cdot Recall}{Precision+Recall} \)</div><p>F1 is the harmonic mean of precision and recall, so it penalizes extreme imbalance between them.</p>
+          <div class="formula">\( FPR=\frac{FP}{FP+TN} \)</div><p>The ROC curve plots True Positive Rate against False Positive Rate as the threshold changes. AUC summarizes how well the classifier ranks positives above negatives. AUC 1.0 is perfect, 0.5 is random, and below 0.5 often means labels or scores are reversed.</p>
+          <h2>06.4 — Regression Metrics</h2>
+          <div class="formula">\( MAE=\frac{1}{n}\sum |y_i-\hat{y}_i| \)</div><p>MAE is interpretable because it uses the same units as the target and treats all errors linearly.</p>
+          <div class="formula">\( MSE=\frac{1}{n}\sum (y_i-\hat{y}_i)^2 \)</div><p>MSE penalizes large errors heavily and is widely used as a training loss because it is smooth and differentiable.</p>
+          <div class="formula">\( RMSE=\sqrt{MSE} \)</div><p>RMSE restores the original units while still penalizing large errors more than MAE.</p>
+          <div class="formula">\( R^2=1-\frac{SS_{res}}{SS_{tot}} \)</div><p>R² measures the proportion of target variance explained by the model. It can be negative when the model is worse than predicting the mean.</p>
+          <div class="table-wrap"><table><thead><tr><th>Metric</th><th>Formula</th><th>Units</th><th>Sensitive to Outliers</th><th>Higher = Better</th></tr></thead><tbody><tr><td>MAE</td><td>Mean absolute error</td><td>Target units</td><td>No</td><td>No</td></tr><tr><td>MSE</td><td>Mean squared error</td><td>Squared target units</td><td>Yes</td><td>No</td></tr><tr><td>RMSE</td><td>Square root of MSE</td><td>Target units</td><td>Yes</td><td>No</td></tr><tr><td>R²</td><td>1 - residual/total variation</td><td>Unitless</td><td>Moderately</td><td>Yes</td></tr></tbody></table></div>
+          <div class="demo" id="confusion-builder">
+            <div class="demo-label">Interactive Component #9 · Confusion Matrix Builder</div>
+            <div class="control-row"><label>TP <input id="tpIn" type="number" min="0" value="80"></label><label>FP <input id="fpIn" type="number" min="0" value="20"></label><label>TN <input id="tnIn" type="number" min="0" value="850"></label><label>FN <input id="fnIn" type="number" min="0" value="50"></label></div>
+            <div class="metric-grid" id="metricGrid"></div><div class="conf-grid" id="confGrid"></div>
+            <div class="control-row"><button class="btn secondary preset" data-preset="balanced">Balanced dataset</button><button class="btn secondary preset" data-preset="imbalanced">Imbalanced dataset (1% positive)</button><button class="btn secondary preset" data-preset="precision">High precision model</button></div>
+            <div id="presetText" class="card-note"></div>
+          </div>
+          <div class="demo" id="roc-explorer">
+            <div class="demo-label">Interactive Component #10 · ROC Curve + Threshold Explorer</div>
+            <div class="chart-box compact"><canvas id="rocChart" aria-label="ROC curve threshold explorer"></canvas></div>
+            <div class="control-row"><label>Decision Threshold <span id="thresholdVal" class="readout">0.50</span><br><input id="thresholdSlider" type="range" min="0" max="1" step="0.05" value="0.5"></label></div>
+            <div id="rocStats" class="readout"></div><p id="rocSentence"></p><div class="callout amber">Moving the threshold is not magic — you are trading TPR for FPR. A lower threshold catches more positives, but also generates more false alarms. The ROC curve shows every operating point for this classifier.</div>
+          </div>
+          <div class="mcq" data-correct="C" data-explain="Correct. A real work email is negative for spam, but the model predicted spam, so it is a false positive.">
+            <div class="mcq-title">Concept check: A spam filter incorrectly marks an important work email as spam. What type of error is this?</div>
+            <button class="option" data-choice="A">A) True Positive</button><button class="option" data-choice="B">B) False Negative</button><button class="option" data-choice="C">C) False Positive</button><button class="option" data-choice="D">D) True Negative</button>
+            <div class="mcq-feedback" aria-live="polite"></div><a class="btn next-section" href="#week-quiz">Week quiz →</a>
+          </div>
+        </section>
+
+        <section class="section" id="week-quiz">
+          <div class="quiz-card">
+            <h2>Test Your Understanding — Week 1</h2>
+            <div class="quiz-meta" id="quizMeta">Question 1 of 5</div>
+            <div class="mcq-title" id="quizQuestion"></div>
+            <div id="quizOptions"></div>
+            <div class="mcq-feedback" id="quizFeedback" aria-live="polite"></div>
+            <button class="btn" id="quizNext" style="display:none">Next question</button>
+          </div>
+        </section>
+
+        <section class="preview-strip" id="week2-preview">
+          <div><div class="label">Coming up in Week 2 →</div><div class="title">Classical Machine Learning — Linear Regression, Logistic Regression, SVMs, Decision Trees, Loss Functions, Overfitting &amp; Regularization</div></div>
+        </section>
+      </main>
+    </div>
+    <footer class="footer">
+      <div>Aditya Bagri | SWE, NatWest Group | AI Researcher, MIDAS Lab, IIITD | Research Consultant, BITS-ON Lab, IIITD | B.Tech CSAI '26, IIIT Delhi</div>
+    </footer>
+  </div>
+
+  <script type="module">
+    (() => {
+      const $ = (sel, root = document) => root.querySelector(sel);
+      const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+      const fmtPct = v => `${(v * 100).toFixed(2)}%`;
+      const safeDiv = (a, b) => b === 0 ? 0 : a / b;
+
+      document.addEventListener('DOMContentLoaded', () => {
+        initNavigation();
+        initRangeDragging();
+        initHierarchy();
+        initParadigms();
+        initMCQs();
+        initVectorCanvas();
+        initMatrixStepper();
+        initBayes();
+        initDistributionExplorer();
+        initScaling();
+        initHeatmap();
+        initConfusion();
+        initROC();
+        initQuiz();
+        if (window.MathJax?.typesetPromise) window.MathJax.typesetPromise();
+      });
+
+      function initNavigation() {
+        $$('.nav-link').forEach(link => {
+          link.addEventListener('click', e => {
+            const target = $(link.getAttribute('href'));
+            if (!target) return;
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+        const sections = ['intro','linear-algebra','probability','preprocessing','feature-engineering','metrics','week-quiz','week2-preview'].map(id => document.getElementById(id)).filter(Boolean);
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            $$('.nav-link').forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${entry.target.id}`));
+          });
+        }, { rootMargin: '-35% 0px -60% 0px', threshold: 0.01 });
+        sections.forEach(s => observer.observe(s));
+      }
+
+      function initRangeDragging() {
+        let activeRange = null;
+        const setFromPointer = (input, clientX) => {
+          const rect = input.getBoundingClientRect();
+          const min = Number(input.min || 0);
+          const max = Number(input.max || 100);
+          const stepAttr = input.step || '1';
+          const step = stepAttr === 'any' ? 0 : Number(stepAttr || 1);
+          const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+          let value = min + ratio * (max - min);
+          if (step) value = Math.round((value - min) / step) * step + min;
+          input.value = String(Math.max(min, Math.min(max, Number(value.toFixed(10)))));
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+        };
+        document.addEventListener('pointerdown', e => {
+          if (!(e.target instanceof HTMLInputElement) || e.target.type !== 'range') return;
+          activeRange = e.target;
+          activeRange.focus();
+          activeRange.setPointerCapture?.(e.pointerId);
+          setFromPointer(activeRange, e.clientX);
+          e.preventDefault();
+        });
+        document.addEventListener('pointermove', e => {
+          if (!activeRange) return;
+          setFromPointer(activeRange, e.clientX);
+          e.preventDefault();
+        });
+        document.addEventListener('pointerup', e => {
+          if (!activeRange) return;
+          setFromPointer(activeRange, e.clientX);
+          activeRange.dispatchEvent(new Event('change', { bubbles: true }));
+          activeRange = null;
+        });
+        document.addEventListener('pointercancel', () => { activeRange = null; });
+      }
+
+      function initHierarchy() {
+        const data = {
+          ai: ['Artificial Intelligence', 'Broad AI includes expert systems, planning, robotics, perception, search, and decision-making. Examples include chess engines, recommendation systems, route planners, and self-driving cars.'],
+          ml: ['Machine Learning', 'ML systems learn patterns from data rather than relying only on hand-written rules. Examples include spam filters, fraud detection, house price prediction, and medical diagnosis.'],
+          dl: ['Deep Learning', 'Deep Learning uses neural networks with many layers to learn representations. Examples include GPT for language, DALL-E for images, AlphaFold for protein structure, and speech recognition.']
+        };
+        const colors = { ai: 'rgba(30,58,138,.15)', ml: 'rgba(109,40,217,.15)', dl: 'rgba(4,120,87,.15)' };
+        const panel = $('#hierarchy-panel');
+        $$('.hier-ring').forEach(ring => {
+          const activate = () => {
+            $$('.hier-ring').forEach(r => { r.classList.remove('active'); r.setAttribute('fill', 'transparent'); });
+            ring.classList.add('active');
+            ring.setAttribute('fill', colors[ring.dataset.ring]);
+            const [title, body] = data[ring.dataset.ring];
+            panel.innerHTML = `<strong>${title}</strong><p>${body}</p>`;
+          };
+          ring.addEventListener('click', activate);
+          ring.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } });
+        });
+      }
+
+      function initParadigms() {
+        const cards = $$('.paradigm-card');
+        cards.forEach(card => {
+          const toggle = () => {
+            const active = card.classList.contains('active');
+            cards.forEach(c => c.classList.remove('active'));
+            if (!active) card.classList.add('active');
+          };
+          card.addEventListener('click', toggle);
+          card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+        });
+      }
+
+      function initMCQs() {
+        $$('.mcq').forEach(box => {
+          const correct = box.dataset.correct;
+          const explain = box.dataset.explain;
+          const feedback = $('.mcq-feedback', box);
+          const next = $('.next-section', box);
+          $$('.option', box).forEach(btn => {
+            btn.addEventListener('click', () => {
+              $$('.option', box).forEach(o => { o.disabled = true; if (o.dataset.choice === correct) o.classList.add('correct'); });
+              if (btn.dataset.choice === correct) {
+                feedback.textContent = `✓ ${explain}`;
+                feedback.style.color = 'var(--green)';
+              } else {
+                btn.classList.add('wrong');
+                feedback.textContent = `✕ Not quite. The correct answer is ${correct}. ${explain}`;
+                feedback.style.color = 'var(--red)';
+              }
+              if (next) next.style.display = 'inline-flex';
+            });
+          });
+        });
+      }
+
+      function initVectorCanvas() {
+        const canvas = $('#vectorCanvas');
+        const readout = $('#vectorReadout');
+        const insight = $('#vectorInsight');
+        if (!canvas) return;
+        let A = { x: 3, y: 1 }, B = { x: 1, y: 3 }, dragging = null, keyboardTarget = 'A';
+        const limit = 4;
+        let scale = 40;
+        let origin = { x: 180, y: 180 };
+        let gridBounds = { left: 20, right: 340, top: 20, bottom: 340 };
+        function setup() {
+          const rect = canvas.getBoundingClientRect();
+          const dpr = window.devicePixelRatio || 1;
+          canvas.width = rect.width * dpr;
+          canvas.height = rect.height * dpr;
+          const ctx = canvas.getContext('2d');
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          const size = Math.min(rect.width, rect.height);
+          const margin = Math.max(16, size * 0.055);
+          scale = (size - margin * 2) / (limit * 2);
+          origin = { x: rect.width / 2, y: rect.height / 2 };
+          gridBounds = {
+            left: origin.x - limit * scale,
+            right: origin.x + limit * scale,
+            top: origin.y - limit * scale,
+            bottom: origin.y + limit * scale
+          };
+          draw(ctx, rect.width, rect.height);
+        }
+        function toScreen(v) { return { x: origin.x + v.x * scale, y: origin.y - v.y * scale }; }
+        function toVec(px, py) {
+          return {
+            x: Math.max(-limit, Math.min(limit, Math.round((px - origin.x) / scale))),
+            y: Math.max(-limit, Math.min(limit, Math.round((origin.y - py) / scale)))
+          };
+        }
+        function arrow(ctx, v, color, label) {
+          const tip = toScreen(v);
+          ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(origin.x, origin.y); ctx.lineTo(tip.x, tip.y); ctx.stroke();
+          const ang = Math.atan2(tip.y - origin.y, tip.x - origin.x);
+          ctx.beginPath(); ctx.moveTo(tip.x, tip.y); ctx.lineTo(tip.x - 10 * Math.cos(ang - .45), tip.y - 10 * Math.sin(ang - .45)); ctx.lineTo(tip.x - 10 * Math.cos(ang + .45), tip.y - 10 * Math.sin(ang + .45)); ctx.closePath(); ctx.fill();
+          ctx.font = '700 13px Inter'; ctx.fillText(label, tip.x + 8, tip.y - 8);
+        }
+        function draw(ctx, w, h) {
+          ctx.clearRect(0,0,w,h);
+          ctx.strokeStyle = '#1e2d45'; ctx.lineWidth = 1;
+          for (let i = -limit; i <= limit; i++) {
+            const x = origin.x + i * scale;
+            const y = origin.y - i * scale;
+            ctx.beginPath(); ctx.moveTo(x, gridBounds.top); ctx.lineTo(x, gridBounds.bottom); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(gridBounds.left, y); ctx.lineTo(gridBounds.right, y); ctx.stroke();
+          }
+          ctx.strokeStyle = '#334155';
+          ctx.strokeRect(gridBounds.left, gridBounds.top, gridBounds.right - gridBounds.left, gridBounds.bottom - gridBounds.top);
+          ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(gridBounds.left, origin.y); ctx.lineTo(gridBounds.right, origin.y); ctx.moveTo(origin.x, gridBounds.top); ctx.lineTo(origin.x, gridBounds.bottom); ctx.stroke();
+          arrow(ctx, A, '#ef4444', 'A'); arrow(ctx, B, '#3b82f6', 'B');
+          updateReadout();
+        }
+        function updateReadout() {
+          const dot = A.x * B.x + A.y * B.y;
+          const magA = Math.hypot(A.x, A.y), magB = Math.hypot(B.x, B.y);
+          let angle = 'Cannot compute angle — vector has zero magnitude.';
+          let sim = 0;
+          if (magA && magB) {
+            sim = dot / (magA * magB);
+            angle = `θ = ${(Math.acos(Math.max(-1, Math.min(1, sim))) * 180 / Math.PI).toFixed(1)}°`;
+          }
+          const relation = !magA || !magB ? 'Cannot compute relationship' : dot === 0 ? 'Orthogonal (dot = 0)' : dot > 0 ? 'Same direction (dot > 0)' : 'Opposite directions (dot < 0)';
+          readout.innerHTML = `Vector A: [${A.x}, ${A.y}] · Vector B: [${B.x}, ${B.y}]<br>Dot product: A · B = ${dot}<br>Angle between: ${angle}<br>Relationship: ${relation}`;
+          insight.textContent = magA && magB ? `In cosine similarity, this normalized score of ${sim.toFixed(2)} means these two data points or embeddings are ${sim > .75 ? 'very similar' : sim > .2 ? 'somewhat aligned' : sim > -.2 ? 'mostly unrelated' : 'opposed in direction'}.` : 'Move both vectors away from zero to compute cosine similarity.';
+        }
+        function pointer(e) { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+        canvas.addEventListener('mousedown', e => {
+          const p = pointer(e), a = toScreen(A), b = toScreen(B);
+          if (Math.hypot(p.x - a.x, p.y - a.y) < 12) dragging = 'A';
+          else if (Math.hypot(p.x - b.x, p.y - b.y) < 12) dragging = 'B';
+        });
+        window.addEventListener('mousemove', e => {
+          if (!dragging) return;
+          const p = pointer(e), v = toVec(p.x, p.y);
+          if (dragging === 'A') A = v; else B = v;
+          setup();
+        });
+        window.addEventListener('mouseup', () => dragging = null);
+        canvas.addEventListener('keydown', e => {
+          if (e.key.toLowerCase() === 'a') { keyboardTarget = 'A'; return; }
+          if (e.key.toLowerCase() === 'b') { keyboardTarget = 'B'; return; }
+          const moves = { ArrowLeft: [-1,0], ArrowRight: [1,0], ArrowUp: [0,1], ArrowDown: [0,-1] };
+          if (!moves[e.key]) return;
+          e.preventDefault();
+          const [dx, dy] = moves[e.key];
+          const target = keyboardTarget === 'A' ? A : B;
+          const next = { x: Math.max(-limit, Math.min(limit, target.x + dx)), y: Math.max(-limit, Math.min(limit, target.y + dy)) };
+          if (keyboardTarget === 'A') A = next; else B = next;
+          setup();
+        });
+        window.addEventListener('resize', setup);
+        setup();
+      }
+
+      function initMatrixStepper() {
+        const defaultsA = [[2,1],[0,3]], defaultsB = [[1,2],[4,0]];
+        let step = -1, valsA, valsB, C;
+        const cells = [[0,0],[0,1],[1,0],[1,1]];
+        function makeInputs(root, vals) {
+          root.innerHTML = '';
+          vals.flat().forEach(v => {
+            const input = document.createElement('input');
+            input.type = 'number'; input.min = '-9'; input.max = '9'; input.value = v;
+            root.appendChild(input);
+          });
+        }
+        function reset() {
+          step = -1; makeInputs($('#matrixA'), defaultsA); makeInputs($('#matrixB'), defaultsB);
+          $('#matrixC').innerHTML = Array.from({length:4}, (_, i) => `<div class="matrix-cell" data-c="${i}">?</div>`).join('');
+          $('#matrixStart').textContent = 'Multiply →';
+          $('#matrixStepText').textContent = 'Edit values, then multiply to step through the dot products.';
+          clearHighlights();
+        }
+        function readMatrix(root) {
+          const v = $$('input', root).map(i => Number(i.value || 0));
+          return [[v[0], v[1]], [v[2], v[3]]];
+        }
+        function clearHighlights() { $$('.highlight').forEach(x => x.classList.remove('highlight')); }
+        function advance() {
+          if (step === -1) {
+            valsA = readMatrix($('#matrixA')); valsB = readMatrix($('#matrixB'));
+            C = [[0,0],[0,0]];
+            step = 0; $('#matrixStart').textContent = 'Next step';
+          } else step++;
+          clearHighlights();
+          if (step >= 4) {
+            $('#matrixStepText').textContent = 'Result shape: (2×2). A was (2×2) × B was (2×2) → C is (2×2). Shape rule: (m×n) × (n×p) = (m×p).';
+            $('#matrixStart').textContent = 'Done';
+            $('#matrixStart').disabled = true;
+            return;
+          }
+          const [i,j] = cells[step];
+          const result = valsA[i][0] * valsB[0][j] + valsA[i][1] * valsB[1][j];
+          C[i][j] = result;
+          $$('input', $('#matrixA')).forEach((el, idx) => { if (Math.floor(idx / 2) === i) el.classList.add('highlight'); });
+          $$('input', $('#matrixB')).forEach((el, idx) => { if (idx % 2 === j) el.classList.add('highlight'); });
+          const cCell = $(`.matrix-cell[data-c="${i*2+j}"]`);
+          cCell.textContent = result; cCell.classList.add('done');
+          $('#matrixStepText').textContent = `C[${i},${j}] = (${valsA[i][0]}×${valsB[0][j]}) + (${valsA[i][1]}×${valsB[1][j]}) = ${valsA[i][0]*valsB[0][j]} + ${valsA[i][1]*valsB[1][j]} = ${result}`;
+        }
+        $('#matrixStart').addEventListener('click', advance);
+        $('#matrixReset').addEventListener('click', () => { $('#matrixStart').disabled = false; reset(); });
+        reset();
+      }
+
+      function initBayes() {
+        const prior = $('#priorSlider'), like = $('#likeSlider'), fpr = $('#fprSlider');
+        function update() {
+          const p = Number(prior.value) / 100, l = Number(like.value) / 100, f = Number(fpr.value) / 100;
+          const evidence = l * p + f * (1 - p);
+          const posterior = safeDiv(l * p, evidence);
+          $('#priorVal').textContent = `${prior.value}%`; $('#likeVal').textContent = `${like.value}%`; $('#fprVal').textContent = `${fpr.value}%`;
+          $('#posteriorVal').textContent = fmtPct(posterior);
+          $('#priorBar').style.width = `${p * 100}%`; $('#posteriorMarker').style.left = `calc(${posterior * 100}% - 2px)`;
+          $('#bayesSentence').textContent = `P(E) = ${evidence.toFixed(4)}. Starting from a ${(p*100).toFixed(0)}% prior, after observing the evidence your belief updates to ${(posterior*100).toFixed(2)}%.`;
+        }
+        [prior, like, fpr].forEach(s => s.addEventListener('input', update));
+        $('#bayesReset').addEventListener('click', () => { prior.value = 1; like.value = 95; fpr.value = 5; update(); });
+        update();
+      }
+
+      function initDistributionExplorer() {
+        let mode = 'normal', chart = null, params = { mu: 0, sigma: 1, n: 10, p: .5 };
+        const controls = $('#distControls'), stats = $('#distStats'), ctx = $('#distChart');
+        const baseOptions = {
+          responsive: true, maintainAspectRatio: false, animation: { duration: 200, easing: 'easeOutQuad' },
+          plugins: { legend: { labels: { color: '#94a3b8' } } },
+          scales: { x: { grid: { color: '#1e2d45' }, ticks: { color: '#475569' } }, y: { grid: { color: '#1e2d45' }, ticks: { color: '#475569' } } }
+        };
+        function comb(n,k){ let r=1; for(let i=1;i<=k;i++) r=r*(n-k+i)/i; return r; }
+        function normalPdf(x, mu, s){ return (1/(Math.sqrt(2*Math.PI)*s))*Math.exp(-((x-mu)**2)/(2*s*s)); }
+        function renderControls() {
+          if (mode === 'normal') controls.innerHTML = `<label>Mean μ <span id="muOut" class="readout">${params.mu}</span><br><input id="muIn" type="range" min="-3" max="3" step="0.1" value="${params.mu}"></label><label>Std Dev σ <span id="sigmaOut" class="readout">${params.sigma}</span><br><input id="sigmaIn" type="range" min="0.1" max="3" step="0.1" value="${params.sigma}"></label>`;
+          if (mode === 'binomial') controls.innerHTML = `<label>n <span id="nOut" class="readout">${params.n}</span><br><input id="nIn" type="range" min="1" max="50" step="1" value="${params.n}"></label><label>p <span id="pOut" class="readout">${params.p.toFixed(2)}</span><br><input id="pIn" type="range" min="0.01" max="0.99" step="0.01" value="${params.p}"></label>`;
+          if (mode === 'bernoulli') controls.innerHTML = `<label>p <span id="pOut" class="readout">${params.p.toFixed(2)}</span><br><input id="pIn" type="range" min="0.01" max="0.99" step="0.01" value="${params.p}"></label>`;
+          $$('input', controls).forEach(i => i.addEventListener('input', () => {
+            if (i.id === 'muIn') params.mu = Number(i.value);
+            if (i.id === 'sigmaIn') params.sigma = Number(i.value);
+            if (i.id === 'nIn') params.n = Number(i.value);
+            if (i.id === 'pIn') params.p = Number(i.value);
+            updateControlReadouts();
+            renderChart();
+          }));
+        }
+        function updateControlReadouts() {
+          const muOut = $('#muOut'), sigmaOut = $('#sigmaOut'), nOut = $('#nOut'), pOut = $('#pOut');
+          if (muOut) muOut.textContent = params.mu.toFixed(1);
+          if (sigmaOut) sigmaOut.textContent = params.sigma.toFixed(1);
+          if (nOut) nOut.textContent = String(params.n);
+          if (pOut) pOut.textContent = params.p.toFixed(2);
+        }
+        function renderChart() {
+          if (chart) chart.destroy();
+          if (mode === 'normal') {
+            const labels = [], vals = [];
+            for (let x=-6; x<=6.001; x+=.2) { labels.push(x.toFixed(1)); vals.push(normalPdf(x, params.mu, params.sigma)); }
+            chart = new Chart(ctx, { type:'line', data:{ labels, datasets:[{ label:'Normal PDF', data:vals, borderColor:'#34d399', pointRadius:0, tension:.25 }, { label:'μ and μ±σ markers', data: labels.map(l => [params.mu, params.mu-params.sigma, params.mu+params.sigma].some(m => Math.abs(Number(l)-m)<.11) ? Math.max(...vals)*.95 : null), borderColor:'#fbbf24', borderDash:[5,5], pointRadius:0 }] }, options: baseOptions });
+            stats.textContent = `μ = ${params.mu.toFixed(1)} · σ = ${params.sigma.toFixed(1)} · dashed markers show μ±σ`;
+          } else if (mode === 'binomial') {
+            const labels = Array.from({length: params.n+1}, (_,k)=>k);
+            const vals = labels.map(k => comb(params.n,k) * params.p**k * (1-params.p)**(params.n-k));
+            chart = new Chart(ctx, { type:'bar', data:{ labels, datasets:[{ label:'Binomial PMF', data:vals, backgroundColor:'#3b82f6' }] }, options: baseOptions });
+            stats.textContent = `mean np = ${(params.n*params.p).toFixed(2)} · std dev = ${Math.sqrt(params.n*params.p*(1-params.p)).toFixed(2)}`;
+          } else {
+            chart = new Chart(ctx, { type:'bar', data:{ labels:['P(X=0)','P(X=1)'], datasets:[{ label:'Bernoulli PMF', data:[1-params.p, params.p], backgroundColor:['#ef4444','#3b82f6'] }] }, options: baseOptions });
+            stats.textContent = `E[X] = ${params.p.toFixed(2)} · Var(X) = ${(params.p*(1-params.p)).toFixed(3)}`;
+          }
+        }
+        $$('.toggle-btn').forEach(btn => btn.addEventListener('click', () => { mode = btn.dataset.dist; $$('.toggle-btn').forEach(b => b.classList.toggle('active', b === btn)); renderControls(); renderChart(); }));
+        renderControls(); renderChart();
+      }
+
+      function initScaling() {
+        const base = [25,31,33,36,38,40,41,43,44,46,49,52,54,57,61], out = 200;
+        const plot = $('#scalePlot');
+        function stats(arr){ const mean=arr.reduce((a,b)=>a+b,0)/arr.length; const std=Math.sqrt(arr.reduce((a,b)=>a+(b-mean)**2,0)/arr.length); return { min:Math.min(...arr), max:Math.max(...arr), mean, std }; }
+        function update() {
+          const mode = $('input[name="scaleMode"]:checked').value;
+          const arr = $('#outlierToggle').checked ? [...base, out] : base;
+          const st = stats(arr);
+          let scaled = arr;
+          let label = 'Raw values shown on the original 0-200 data scale.';
+          let domain = { min: 0, max: 210, left: '0', right: '210' };
+          if (mode === 'minmax') {
+            scaled = arr.map(x => (x-st.min)/(st.max-st.min));
+            label = `x' = (x - ${st.min.toFixed(1)}) / (${st.max.toFixed(1)} - ${st.min.toFixed(1)})`;
+            domain = { min: 0, max: 1, left: '0', right: '1' };
+          }
+          if (mode === 'zscore') {
+            scaled = arr.map(x => (x-st.mean)/st.std);
+            label = `x' = (x - ${st.mean.toFixed(2)}) / ${st.std.toFixed(2)}`;
+            domain = { min: -3, max: 4, left: '-3σ', right: '+4σ' };
+          }
+          const span = domain.max - domain.min || 1;
+          const xPos = x => 24 + Math.max(0, Math.min(1, (x - domain.min) / span)) * 472;
+          plot.innerHTML = `
+            <line x1="24" y1="52" x2="496" y2="52" stroke="var(--border)"></line>
+            <line x1="24" y1="46" x2="24" y2="58" stroke="var(--text-muted)"></line>
+            <line x1="496" y1="46" x2="496" y2="58" stroke="var(--text-muted)"></line>
+            <text x="24" y="84" fill="var(--text-muted)" font-size="10" text-anchor="middle">${domain.left}</text>
+            <text x="496" y="84" fill="var(--text-muted)" font-size="10" text-anchor="middle">${domain.right}</text>
+          ` + scaled.map((x,i) => {
+            const cx = xPos(x), cy = 38 + (i%4)*8;
+            const isOut = arr[i] === out;
+            return `<circle cx="${cx.toFixed(1)}" cy="${cy}" r="${isOut ? 6 : 5}" fill="${isOut ? 'var(--red)' : 'var(--accent)'}"><title>${arr[i]}</title></circle>`;
+          }).join('');
+          $('#scaleStats').textContent = `min = ${st.min.toFixed(1)} · max = ${st.max.toFixed(1)} · mean = ${st.mean.toFixed(2)} · std = ${st.std.toFixed(2)}`;
+          $('#scaleFormula').textContent = label;
+          if (window.MathJax?.typesetPromise) window.MathJax.typesetPromise([$('#scaleFormula')]);
+        }
+        $$('input[name="scaleMode"]').forEach(r => r.addEventListener('change', update));
+        $('#outlierToggle').addEventListener('change', update);
+        update();
+      }
+
+      function initHeatmap() {
+        const features = ['area_sqft','num_rooms','age_years','dist_metro','price_lakh'];
+        const matrix = [[1,.87,-.12,-.31,.81],[.87,1,-.08,-.27,.74],[-.12,-.08,1,.15,-.45],[-.31,-.27,.15,1,-.62],[.81,.74,-.45,-.62,1]];
+        const heat = $('#heatmap'); let selected = [0,1];
+        function color(v) {
+          if (v >= 0) return `rgba(30,58,138,${0.18 + Math.abs(v)*0.72})`;
+          return `rgba(127,29,29,${0.18 + Math.abs(v)*0.72})`;
+        }
+        function render() {
+          heat.innerHTML = '<div></div>' + features.map((f,i) => `<div class="hm-head col-${i}">${f}</div>`).join('') +
+            features.map((r,i) => `<div class="hm-head row-${i}">${r}</div>` + matrix[i].map((v,j) => `<div tabindex="0" class="hm-cell row-${i} col-${j}" data-i="${i}" data-j="${j}" style="background:${color(v)}">${v.toFixed(2)}</div>`).join('')).join('');
+          $$('.hm-cell').forEach(cell => {
+            const select = () => { selected = [Number(cell.dataset.i), Number(cell.dataset.j)]; updateSelection(); };
+            cell.addEventListener('click', select);
+            cell.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(); } });
+          });
+          updateThreshold(); updateSelection();
+        }
+        function updateSelection() {
+          $$('.hm-cell,.hm-head').forEach(el => el.classList.remove('selected'));
+          $$('.row-' + selected[0] + ',.col-' + selected[1]).forEach(el => el.classList.add('selected'));
+          const r = matrix[selected[0]][selected[1]];
+          const t = Number($('#corrThreshold').value);
+          const seed = selected[0] * 19 + selected[1] * 31 + 7;
+          const seededNoise = n => {
+            const raw = Math.sin((n + 1) * (seed + 3) * 12.9898) * 43758.5453;
+            return (raw - Math.floor(raw)) * 2 - 1;
+          };
+          const pts = Array.from({length:20}, (_,i) => {
+            const xNorm = -1 + (i / 19) * 2;
+            const noise = seededNoise(i) * Math.sqrt(Math.max(0.02, 1 - Math.abs(r))) * 0.9;
+            const yNorm = Math.max(-1, Math.min(1, r * xNorm + noise));
+            const jitter = seededNoise(i + 30) * 3;
+            return [75 + xNorm * 52 + jitter, 75 - yNorm * 52];
+          });
+          const line = r >= 0 ? 'M22 128 L128 22' : 'M22 22 L128 128';
+          const selectedAgainstPrice = selected.includes(4) && selected[0] !== selected[1];
+          const overThreshold = selectedAgainstPrice && Math.abs(r) > t;
+          $('#scatterMini').innerHTML = `
+            <rect x="10" y="10" width="130" height="130" fill="var(--code-bg)" stroke="${overThreshold ? 'var(--amber)' : 'var(--border)'}"></rect>
+            <line x1="75" y1="12" x2="75" y2="138" stroke="var(--border)" stroke-dasharray="3 4"></line>
+            <line x1="12" y1="75" x2="138" y2="75" stroke="var(--border)" stroke-dasharray="3 4"></line>
+            <path d="${line}" stroke="${r >= 0 ? 'var(--accent)' : 'var(--red)'}" stroke-width="2" stroke-opacity="${Math.max(0.25, Math.abs(r))}" fill="none"></path>
+          ` + pts.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3" fill="var(--sky)"></circle>`).join('');
+          const strength = Math.abs(r) > .75 ? 'strongly' : Math.abs(r) > .45 ? 'moderately' : 'weakly';
+          const sign = r >= 0 ? 'positively' : 'negatively';
+          const thresholdText = selectedAgainstPrice ? ` Current threshold: |r| > ${t.toFixed(2)}; this feature is ${overThreshold ? 'marked for removal' : 'kept'}.` : ` Current threshold applies only against price_lakh.`;
+          $('#corrInterpretation').textContent = `${features[selected[0]]} and ${features[selected[1]]} are ${strength} ${sign} correlated (r=${r.toFixed(2)}).${thresholdText} ${Math.abs(r) > .8 ? 'This is multicollinear; consider dropping one before training a linear model.' : 'This may still be useful depending on the model and target.'}`;
+        }
+        function updateThreshold() {
+          const t = Number($('#corrThreshold').value);
+          $('#corrVal').textContent = t.toFixed(2);
+          const priceIdx = 4;
+          const remove = features.map((f,i) => i !== priceIdx && Math.abs(matrix[i][priceIdx]) > t ? i : -1).filter(i => i >= 0);
+          $$('.hm-cell,.hm-head').forEach(el => el.classList.remove('dimmed'));
+          remove.forEach(i => $$('.row-' + i + ',.col-' + i).forEach(el => el.classList.add('dimmed')));
+          $('#remainingFeatures').textContent = `Remaining features after threshold: ${features.filter((_,i) => !remove.includes(i)).join(', ')}`;
+          updateSelection();
+        }
+        $('#corrThreshold').addEventListener('input', updateThreshold);
+        render();
+      }
+
+      function initConfusion() {
+        const ids = ['tp','fp','tn','fn'];
+        const get = id => Math.max(0, Number($(`#${id}In`).value || 0));
+        function card(label, value, percent = true) {
+          const cls = percent ? (value >= .8 ? 'good' : value >= .6 ? 'mid' : 'bad') : 'good';
+          return `<div class="metric-card ${cls}"><div class="value">${percent ? fmtPct(value) : value}</div><div class="label">${label}</div></div>`;
+        }
+        function update() {
+          const tp=get('tp'), fp=get('fp'), tn=get('tn'), fn=get('fn'), total=tp+fp+tn+fn;
+          const acc=safeDiv(tp+tn,total), prec=safeDiv(tp,tp+fp), rec=safeDiv(tp,tp+fn), f1=safeDiv(2*prec*rec,prec+rec), spec=safeDiv(tn,tn+fp);
+          $('#metricGrid').innerHTML = card('Accuracy',acc)+card('Precision',prec)+card('Recall',rec)+card('F1 Score',f1)+card('Specificity',spec)+card('Support (positives)',tp+fn,false);
+          $('#confGrid').innerHTML = `<div></div><div class="conf-cell conf-head">Predicted Positive</div><div class="conf-cell conf-head">Predicted Negative</div><div class="conf-cell conf-head">Actual Positive</div><div class="conf-cell conf-good">TP<br><strong>${tp}</strong></div><div class="conf-cell conf-bad">FN<br><strong>${fn}</strong></div><div class="conf-cell conf-head">Actual Negative</div><div class="conf-cell conf-bad">FP<br><strong>${fp}</strong></div><div class="conf-cell conf-good">TN<br><strong>${tn}</strong></div>`;
+        }
+        ids.forEach(id => $(`#${id}In`).addEventListener('input', update));
+        $$('.preset').forEach(btn => btn.addEventListener('click', () => {
+          const presets = { balanced:[80,20,80,20,'Balanced data: accuracy, precision, and recall all tell a similar story.'], imbalanced:[8,12,9880,100,'Imbalanced data: accuracy looks excellent while recall reveals many missed positives.'], precision:[45,2,998,55,'High precision model: when it predicts positive, it is usually right, but recall may be lower.'] };
+          const [tp,fp,tn,fn,text] = presets[btn.dataset.preset];
+          $('#tpIn').value=tp; $('#fpIn').value=fp; $('#tnIn').value=tn; $('#fnIn').value=fn; $('#presetText').textContent=text; update();
+        }));
+        update();
+      }
+
+      function initROC() {
+        const pts = [
+          [1,.00,.00,.98],[.95,.10,.01,.95],[.90,.20,.02,.92],[.85,.32,.04,.89],[.80,.43,.06,.86],[.75,.52,.09,.82],[.70,.60,.12,.78],[.65,.67,.16,.74],[.60,.73,.20,.70],[.55,.78,.25,.66],[.50,.82,.31,.61],[.45,.86,.38,.57],[.40,.89,.45,.52],[.35,.92,.53,.47],[.30,.94,.61,.42],[.25,.96,.69,.37],[.20,.98,.78,.32],[.15,.99,.86,.27],[.10,1,.94,.22],[0,1,1,.18]
+        ];
+        let chart;
+        const ctx = $('#rocChart');
+        function nearest(th) { return pts.reduce((best,p) => Math.abs(p[0]-th) < Math.abs(best[0]-th) ? p : best, pts[0]); }
+        function render(th=.5) {
+          const p = nearest(th);
+          if (chart) chart.destroy();
+          chart = new Chart(ctx, {
+            type:'scatter',
+            data:{ datasets:[
+              { label:'ROC Curve · AUC = 0.85', data:pts.map(x=>({x:x[2],y:x[1]})), showLine:true, borderColor:'#3b82f6', backgroundColor:'#3b82f6', pointRadius:2, tension:.25 },
+              { label:'Random classifier', data:[{x:0,y:0},{x:1,y:1}], showLine:true, borderColor:'#475569', borderDash:[5,5], pointRadius:0 },
+              { label:'Current threshold', data:[{x:p[2],y:p[1]}], backgroundColor:'#fbbf24', pointRadius:6 }
+            ]},
+            options:{ responsive:true, maintainAspectRatio:false, animation:{duration:150}, plugins:{legend:{labels:{color:'#94a3b8'}}}, scales:{x:{min:0,max:1,title:{display:true,text:'FPR (False Positive Rate)',color:'#94a3b8'},grid:{color:'#1e2d45'},ticks:{color:'#475569'}},y:{min:0,max:1,title:{display:true,text:'TPR = Recall',color:'#94a3b8'},grid:{color:'#1e2d45'},ticks:{color:'#475569'}}}}
+          });
+          $('#thresholdVal').textContent = p[0].toFixed(2);
+          $('#rocStats').textContent = `Threshold: ${p[0].toFixed(2)} | TPR: ${(p[1]*100).toFixed(0)}% | FPR: ${(p[2]*100).toFixed(0)}% | Precision: ${(p[3]*100).toFixed(0)}%`;
+          $('#rocSentence').textContent = `At threshold ${p[0].toFixed(2)}, of all actual positives, the model catches ${(p[1]*100).toFixed(0)}%. It also incorrectly flags ${(p[2]*100).toFixed(0)}% of negatives.`;
+        }
+        $('#thresholdSlider').addEventListener('input', e => render(Number(e.target.value)));
+        render(.5);
+      }
+
+      function initQuiz() {
+        const qs = [
+          ['Which hierarchy is correct?', ['AI contains ML, and ML contains DL','DL contains ML, and ML contains AI','ML and DL are unrelated','AI is only neural networks'], 0, 'AI is the umbrella field; ML is a subset; DL is a subset of ML.'],
+          ['A is (3×4) and B is (4×2). What is AB?', ['(4×4)','(3×2)','(3×4)','Undefined'], 1, 'The inner dimensions match, and the output uses the outer dimensions.'],
+          ['In Bayes Theorem, what is P(H)?', ['Likelihood','Prior','Evidence','Posterior'], 1, 'P(H) is the belief before seeing evidence.'],
+          ['Which split should tune hyperparameters?', ['Training','Test','Validation','Production'], 2, 'Validation data is used for model selection and tuning.'],
+          ['A spam filter marks a real work email as spam. What error is this?', ['True Positive','False Negative','False Positive','True Negative'], 2, 'The email is actually negative for spam but predicted positive.']
+        ];
+        let i = 0, score = 0, answered = false;
+        function render() {
+          answered = false;
+          $('#quizNext').style.display = 'none';
+          $('#quizFeedback').textContent = '';
+          if (i >= qs.length) {
+            $('#quizMeta').textContent = 'Quiz complete';
+            $('#quizQuestion').textContent = `Final score: ${score} / 5`;
+            $('#quizOptions').innerHTML = `<div class="callout">${score >= 3 ? "Strong foundation! You're ready for Week 2." : "Review the sections you struggled with before moving on."}</div>`;
+            return;
+          }
+          const [q, opts] = qs[i];
+          $('#quizMeta').textContent = `Question ${i+1} of 5`;
+          $('#quizQuestion').textContent = q;
+          $('#quizOptions').innerHTML = opts.map((o,idx) => `<button class="option" data-idx="${idx}">${String.fromCharCode(65+idx)}) ${o}</button>`).join('');
+          $$('#quizOptions .option').forEach(btn => btn.addEventListener('click', () => {
+            if (answered) return; answered = true;
+            const correct = qs[i][2], idx = Number(btn.dataset.idx);
+            $$('#quizOptions .option').forEach((b,j) => { b.disabled = true; if (j === correct) b.classList.add('correct'); });
+            if (idx === correct) { score++; $('#quizFeedback').textContent = `✓ ${qs[i][3]}`; $('#quizFeedback').style.color='var(--green)'; }
+            else { btn.classList.add('wrong'); $('#quizFeedback').textContent = `✕ Correct answer: ${String.fromCharCode(65+correct)}. ${qs[i][3]}`; $('#quizFeedback').style.color='var(--red)'; }
+            $('#quizNext').style.display = 'inline-flex';
+            $('#quizNext').textContent = i === qs.length - 1 ? 'Show score' : 'Next question';
+          }));
+        }
+        $('#quizNext').addEventListener('click', () => { i++; render(); });
+        render();
+      }
+    })();
+  </script>
+</body>
+</html>
